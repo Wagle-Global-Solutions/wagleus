@@ -1,11 +1,4 @@
-# https://www.wagleus.com
-# Wagle Universal Solutions
-
 User-agent: *
 Allow: /
-Disallow: /assets/vendor/
-Disallow: /assets/css/
-Disallow: /assets/js/
 
-# Sitemap
 Sitemap: https://www.wagleus.com/sitemap.xml

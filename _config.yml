@@ -1,0 +1,8 @@
+# GitHub Pages: publish the static site only, never the internal docs.
+exclude:
+  - PRODUCT.md
+  - DESIGN.md
+  - docs/
+  - README.md
+include:
+  - .well-known
