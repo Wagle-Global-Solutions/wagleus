@@ -128,7 +128,7 @@ A near-monochrome warm-neutral palette with a single crimson accent. All other c
 
 ### Neutral
 - **Gallery White** (page): the page, and the header (at 94% opacity with blur).
-- **Warm Tile** (tile): the media tiles that hold client logos and product screenshots, the Sealchat note panel, and menu-item hover.
+- **Warm Tile** (tile): the media tiles that hold client logos and product screenshots, the Seal Social note panel, and menu-item hover.
 - **Warm Tile, Pressed** (tile-hover): hover state for linked tiles.
 - **Hairline** (line): row dividers, tag outlines, the header rule once scrolled, and the border of white tiles.
 - **Strong Hairline** (line-strong): the top rule of every ruled list, the borders of outline buttons and stack chips, and the resting underline of text links.
@@ -214,7 +214,7 @@ Confident pills with quiet motion.
 - **Caption:** title and status on one line, then the description in Ink 2, then outlined pill tags, then links.
 
 ### Ruled list
-- A Strong Hairline top rule and Hairline row dividers. Labels are in Ink 3; values are in ink at 500 weight. Used for the hero facts, Sealchat facts, services, process steps (with grey leading-zero numbers), refusals (with crimson crosses), case-study meta and modules.
+- A Strong Hairline top rule and Hairline row dividers. Labels are in Ink 3; values are in ink at 500 weight. Used for the hero facts, Seal Social facts, services, process steps (with grey leading-zero numbers), refusals (with crimson crosses), case-study meta and modules.
 
 ### Navigation
 - Sticky and 76px tall: white at 94% opacity with a 12px blur, and a hairline underneath once the page scrolls. It holds the logo mark (multiply blend) with the name and a small grey sub-line. Links are 500 weight in Ink 2, turning ink on hover or for the current page, and the small primary button sits at the end. Below 760px, a pill-shaped "Menu" disclosure opens a white rounded panel with the menu lift.

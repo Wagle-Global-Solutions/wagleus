@@ -19,7 +19,7 @@ previous client, and before they get in touch they look the company up. The site
 they find. It is a brochure that proves the referral was right, not a lead-generation
 machine.
 
-Client work also funds the company's own products (AstroEngine, Sealchat and whatever comes
+Client work also funds the company's own products (AstroEngine, Seal Social and whatever comes
 next). That is the business model, and the site should make both halves visible: the client
 work as evidence of delivery, the in-house products as evidence of ambition and depth.
 
@@ -73,9 +73,9 @@ Registered at Imadol-3, Lalitpur, Nepal (registration no. 333041/80/81, VAT no. 
 shown in the footer and the structured data. Decided 2026-10-20: the site does not mention
 remote work, where the founder lives, or travel, and never claims an office.
 
-### Prayogsala, AstroEngine and Sealchat
+### Prayogsala, AstroEngine and Seal Social
 
-Prayogsala is the company's R&D arm: AstroEngine and Sealchat were both built under it. But
+Prayogsala is the company's R&D arm: AstroEngine and Seal Social were both built under it. But
 prayogsala.com has become a build-in-public site centred on the YouTube channel. Its hero
 says "I quit my job at 28" and "I am not an expert at any of this", which is right for
 viewers and wrong for a client deciding whether to pay for software. It also says "left
@@ -84,7 +84,7 @@ Kathmandu", which reads as a contradiction next to a Kathmandu address.
 Decision: prayogsala.com stays as it is; it works for its audience. wagleus.com controls the
 route clients take:
 
-- AstroEngine and Sealchat appear under Wagle Universal Solutions, with their own links, not
+- AstroEngine and Seal Social appear under Wagle Universal Solutions, with their own links, not
   routed through prayogsala.com.
 - Prayogsala is mentioned once, on the About page in the founder section: the founder
   documents his experiments publicly on Prayogsala, and AstroEngine began as one of them.
@@ -155,7 +155,7 @@ working.
 /clients/crystal-himalayans
 /clients/rk-education
 /products/astroengine           Live
-/products/sealchat              In progress
+/products/seal-social           In progress
 /services
 /about                          Story, founder, mission, vision, values, what we will not build
 /contact
@@ -170,7 +170,7 @@ They should look different on the page, because they prove different things.
 1. Hero: who you are, the core message, and the email address.
 2. Clients we have worked for: three, each with country, what we built, a live link, and a
    link to its page.
-3. Our own products: AstroEngine and Sealchat, each with its status shown plainly.
+3. Our own products: AstroEngine and Seal Social, each with its status shown plainly.
 4. Services, short.
 5. How we work, in four steps.
 6. Mission in one sentence, linking to About.
@@ -206,9 +206,9 @@ Per client:
   verses, 2,089 rules, 158 blocked rules closed by re-reading the verses) is specific and
   unusual. Product screenshots plus a short account of how it was built.
 - **Prayogsala.** No product page. One mention on About (section 3, "Prayogsala,
-  AstroEngine and Sealchat").
-- **Sealchat.** One short page: what it is (an ID-verified, ad-free, paid social network with
-  no algorithmic feed) and its status. Working name only until the real name is chosen.
+  AstroEngine and Seal Social").
+- **Seal Social.** One short page: what it is (an ID-verified, ad-free, paid social network with
+  no algorithmic feed) and its status. Name decided 21 October 2026: Seal Social, on seal.social.
 
 ## 6. Search
 
@@ -286,7 +286,7 @@ No cookies, so no consent banner. Plus Google Search Console.
 Before launch:
 
 - Written permission from each client to be named and linked.
-- AstroEngine screenshots are captured. Sealchat screenshots once there is something to show.
+- AstroEngine screenshots are captured. Seal Social screenshots once there is something to show.
 - One or two sentences from each client that we can quote, with a name.
 - Confirmed facts for every `[VERIFY]` above.
 - Founder bio and a current photo.
@@ -303,14 +303,14 @@ From go-ahead, one person part-time alongside client work.
 | 1 | Rewrite `PRODUCT.md`. Design exercise: two or three directions, pick one. | Section 10 answers |
 | 2 | Design system in CSS, shared header and footer, forwarding files for old URLs, remove tools and Bootstrap. | Chosen direction |
 | 3 | Home, About, Services. | Approved text |
-| 4 | Client and product page templates. AstroEngine and Sealchat pages. | |
+| 4 | Client and product page templates. AstroEngine and Seal Social pages. | |
 | 5 | Client pages. | Client consent |
 | 6 | Accessibility and performance pass, check old URLs forward, launch. | |
 | After | Crystal Himalayans page updated once it launches. | |
 
 ## 10. Still open
 
-Nothing. Sealchat is confirmed as actively being built (2026-10-20) and is labelled "In
+Nothing. Seal Social is confirmed as actively being built (2026-10-20) and is labelled "In
 progress". `sealchat/PRODUCT.md` still describes the work as stopped, so update it to
 match.
 

@@ -96,7 +96,7 @@
       "kind": "custom",
       "refersTo": "facts",
       "description": "Facts as ruled rows: strong hairline on top, light hairline between rows, grey label, medium value.",
-      "html": "<dl class=\"ds-facts\"><div><dt>Clients in</dt><dd>The United Kingdom, Australia and Nepal</dd></div><div><dt>Our products</dt><dd>AstroEngine, live. Sealchat, in progress.</dd></div><div><dt>Company</dt><dd>Wagle Universal Solutions Pvt. Ltd., Lalitpur, since 2024</dd></div></dl>",
+      "html": "<dl class=\"ds-facts\"><div><dt>Clients in</dt><dd>The United Kingdom, Australia and Nepal</dd></div><div><dt>Our products</dt><dd>AstroEngine, live. Seal Social, in progress.</dd></div><div><dt>Company</dt><dd>Wagle Universal Solutions Pvt. Ltd., Lalitpur, since 2024</dd></div></dl>",
       "css": ".ds-facts { margin: 0; display: grid; border-top: 1px solid var(--line-strong, #cfcfcb); max-width: 560px; } .ds-facts div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 0.95rem 0; border-bottom: 1px solid var(--line, #e4e4e1); font-size: 0.98rem; } .ds-facts dt { color: var(--text-3, #6b6b68); } .ds-facts dd { margin: 0; font-weight: 500; }"
     },
     {

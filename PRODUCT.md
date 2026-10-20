@@ -44,7 +44,7 @@ the funding model on client-facing pages.
 ## Positioning
 
 A small software company from Nepal that delivers client projects in Nepal and abroad and
-also builds its own products: AstroEngine (live) and Sealchat (in progress). The own-product
+also builds its own products: AstroEngine (live) and Seal Social (in progress). The own-product
 work is the proof a typical agency or freelancer cannot truthfully claim. The company also
 publishes written standards from its constitution, including what it refuses to build.
 
@@ -52,7 +52,7 @@ publishes written standards from its constitution, including what it refuses to 
 
 - Pages live today: home (work, products, services, process, beliefs, contact), the
   Basecamp case study, privacy, 404. Planned as information arrives: RK Education and
-  Crystal Himalayans case studies, AstroEngine and Sealchat pages, an About page.
+  Crystal Himalayans case studies, AstroEngine and Seal Social pages, an About page.
 - Original page plan (for reference):
   terms. Structure and copy rules in `docs/SITE_PLAN.md` §5.
 - Two separate groups on the site, visibly different: "Clients we have worked for" and "Our
@@ -87,9 +87,9 @@ publishes written standards from its constitution, including what it refuses to 
   - AstroEngine, live at astroengine.ai: a rule engine for the Brihat Parashara Hora
     Shastra; all 62 chapters and 4,197 verses read, 2,089 machine-checkable rules and 134
     remedies extracted.
-  - Sealchat, in progress (working name, final name undecided): an ID-verified, paid, ad-free
+  - Seal Social (seal.social, formerly the working name Sealchat), in progress: an ID-verified, paid, ad-free
     social network with no algorithmic feed.
-- Prayogsala is the R&D arm under which AstroEngine and Sealchat were built, but
+- Prayogsala is the R&D arm under which AstroEngine and Seal Social were built, but
   prayogsala.com is now the founder's personal build-in-public and YouTube site. It is
   mentioned once, on the About page, and clients are never routed through it.
 - The 12 former free developer tools are removed.
