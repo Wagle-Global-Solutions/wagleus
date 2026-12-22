@@ -106,29 +106,6 @@ def drawing(d, caption=True):
     return f'<figure class="sys-figure" data-draw>{_svg(d, True)}{_svg(d, False)}{legend}</figure>'
 
 DRAW = {
- "basecamp": {"id": "d-basecamp", "alt": "Basecamp's system: staff update the back office, which feeds the website guests use; takeaway goes to Uber Eats, delivery and tables to Tock, and our marketing brings guests back.",
-   "cols": [[{"id": "staff", "label": "Restaurant staff", "kind": "people"}],
-            [{"id": "office", "label": "Back office", "sub": "Menu, events, promotions, awards, gallery, reviews, chefs", "kind": "ours"}],
-            [{"id": "site", "label": "basecampkitchen.uk", "sub": "Always current, no developer needed", "kind": "ours"},
-             {"id": "mkt", "label": "Marketing", "sub": "Promotions and email campaigns", "kind": "ours"}],
-            [{"id": "uber", "label": "Uber Eats", "sub": "Takeaway", "kind": "ext"},
-             {"id": "tock", "label": "Tock", "sub": "Delivery and tables", "kind": "ext"}],
-            [{"id": "guests", "label": "Guests", "kind": "people"}]],
-   "edges": [("staff", "office"), ("office", "site"), ("office", "mkt"), ("site", "uber"), ("site", "tock"), ("uber", "guests"), ("tock", "guests"), ("mkt", "guests")]},
- "rk": {"id": "d-rk", "alt": "RK Education's website: pages written with the client become a static site that loads fast for students and costs little to host.",
-   "cols": [[{"id": "copy", "label": "Pages written with RK", "kind": "plain"}],
-            [{"id": "site", "label": "Static website", "sub": "Quick to load, nothing to maintain", "kind": "ours"}],
-            [{"id": "host", "label": "Low-cost hosting", "kind": "ext"}],
-            [{"id": "students", "label": "Students and families", "kind": "people"}]],
-   "edges": [("copy", "site"), ("site", "host"), ("host", "students")]},
- "crystal": {"id": "d-crystal", "alt": "Crystal Himalayans' system: the team keeps a trek catalogue; trekkers search it, even with typos, send an enquiry from any trek, and each enquiry moves through a pipeline to a booking.",
-   "cols": [[{"id": "team", "label": "Trek team", "kind": "people"}],
-            [{"id": "cat", "label": "Trek catalogue", "sub": "Managed in a CMS", "kind": "ours"}],
-            [{"id": "search", "label": "Search", "sub": "Copes with typos", "kind": "ours"}],
-            [{"id": "enq", "label": "Enquiry on every trek", "kind": "ours"}],
-            [{"id": "pipe", "label": "Enquiry pipeline", "sub": "Each enquiry through to a booking", "kind": "ours"}],
-            [{"id": "trekkers", "label": "Trekkers", "kind": "people"}]],
-   "edges": [("team", "cat"), ("cat", "search"), ("search", "enq"), ("enq", "pipe"), ("pipe", "trekkers")]},
  "astro": {"id": "d-astro", "alt": "AstroEngine: 62 chapters and 4,197 verses of the Brihat Parashara Hora Shastra became 2,089 rules and 134 remedies; the engine applies them to a birth chart and every line of the reading cites its verse.",
    "cols": [[{"id": "bphs", "label": "Brihat Parashara Hora Shastra", "sub": "62 chapters, 4,197 verses", "kind": "plain"}],
             [{"id": "rules", "label": "2,089 rules", "sub": "Every chart statement, made checkable", "kind": "ours"},
@@ -318,15 +295,15 @@ def faq(items):
 
 CLIENTS = [
   {"slug": "basecamp-indian-kitchen", "name": "Basecamp Indian Kitchen", "where": "Cardiff, United Kingdom", "status": ("live", "Ongoing since 2024"),
-   "logo": ("/assets/img/clients/basecamp-logo.svg", 1478, 437), "draw": "basecamp",
+   "logo": ("/assets/img/clients/basecamp-logo.svg", 1478, 437),
    "short": "A restaurant in Cardiff. We built their website and the back office their staff use to run it, and we look after their marketing.",
    "tags": ["Web application", "Website", "Marketing"]},
   {"slug": "rk-education", "name": "RK Education", "where": "Australia", "status": ("done", "Delivered"),
-   "logo": ("/assets/img/clients/rk-logo.png", 620, 482), "draw": "rk",
+   "logo": ("/assets/img/clients/rk-logo.png", 620, 482),
    "short": "A simple static website for an education and visa consultancy: quick to load, cheap to host, nothing to maintain.",
    "tags": ["Website"]},
   {"slug": None, "name": "Crystal Himalayans", "where": "Nepal", "status": ("progress", "Launching February 2027"),
-   "logo": None, "draw": "crystal",
+   "logo": None,
    "short": "A trek catalogue for a Nepal trekking operator: search that copes with typos, an enquiry form on every trek, and a pipeline that takes each enquiry through to a booking.",
    "tags": ["Web application", "Content management"]},
 ]
@@ -338,7 +315,7 @@ SERVICES = [
    "lede": "Back offices, booking and enquiry systems, and the tools your team uses every day, built around how your business actually works.",
    "what": ["The back office behind basecampkitchen.uk: staff update the menu, events, promotions with start and end dates, awards, gallery, reviews, chefs and contact details themselves.",
             "The trek catalogue and enquiry pipeline for Crystal Himalayans: search that copes with typos, an enquiry on every trek, each enquiry tracked to a booking."],
-   "draw": "basecamp", "examples": [("Basecamp Indian Kitchen", "/work/basecamp-indian-kitchen/"), ("Crystal Himalayans", "/work/#crystal-himalayans")],
+   "draw": None, "examples": [("Basecamp Indian Kitchen", "/work/basecamp-indian-kitchen/"), ("Crystal Himalayans", "/work/#crystal-himalayans")],
    "stack": ["ASP.NET Core MVC", "Next.js", "Payload CMS", "PostgreSQL", "MongoDB Atlas", "Docker", "AWS"],
    "faq": [("Do you work with businesses outside Nepal?", "Yes. Our clients are in the United Kingdom, Australia and Nepal. We work over email and calls, and you click through every milestone on a staging link."),
            ("How is a project priced?", "After a call, we write down what will be built and what won't. You then get a proposal with milestones and a price before any code is written. We aim to do the best work at the best price we can give."),
@@ -350,7 +327,7 @@ SERVICES = [
    "lede": "From a simple site that costs almost nothing to run, to one your staff update themselves every week.",
    "what": ["RK Education, Australia: a static website that loads quickly, costs little to host and needs no maintenance.",
             "Basecamp Indian Kitchen, Cardiff: a restaurant site that staff keep current themselves, with takeaway through Uber Eats and tables through Tock."],
-   "draw": "rk", "examples": [("RK Education", "/work/rk-education/"), ("Basecamp Indian Kitchen", "/work/basecamp-indian-kitchen/")],
+   "draw": None, "examples": [("RK Education", "/work/rk-education/"), ("Basecamp Indian Kitchen", "/work/basecamp-indian-kitchen/")],
    "stack": ["Static HTML", "ASP.NET Core MVC", "Next.js"],
    "faq": [("Static or editable?", "If your content rarely changes, a static site is the fastest and cheapest to run. If it changes every week, like a restaurant's events and offers, you need one your staff can edit. We'll tell you which on the first call."),
            ("How is a project priced?", "After a call, we write down what will be built and what won't. You get a proposal with milestones and a price before any code is written."),
@@ -372,7 +349,7 @@ SERVICES = [
    "desc": "Promotions, email campaigns and online presence for small businesses, run alongside the website, as we do for Basecamp Indian Kitchen in Cardiff.",
    "lede": "Promotions, email campaigns and your online presence, run by the same team that runs your website.",
    "what": ["Basecamp Indian Kitchen: banners and campaigns for seasonal offers, festivals and events, email campaigns to their guest list, and keeping them consistent wherever guests find them online."],
-   "draw": "basecamp", "examples": [("Basecamp Indian Kitchen", "/work/basecamp-indian-kitchen/")],
+   "draw": None, "examples": [("Basecamp Indian Kitchen", "/work/basecamp-indian-kitchen/")],
    "stack": [],
    "faq": [("Why have one team for the site and the marketing?", "A promotion only works if the site shows it on the right dates. When the same team runs both, the offer, the email and the website agree."),
            ("Do you work with businesses outside Nepal?", "Yes. Basecamp is in Cardiff, United Kingdom.")]},
@@ -385,23 +362,35 @@ def status_html(s):
     k, t = s
     return f'<span class="status{" status--live" if k == "live" else " status--progress" if k == "progress" else ""}">{e(t)}</span>'
 
+def logo_tile(c):
+    if c["logo"]:
+        white = c["slug"] == "rk-education"
+        src, w, h = c["logo"]
+        return white, f'<img class="case-logo{" case-logo--rk" if white else ""}" src="{src}" alt="{e(c["name"])} logo" width="{w}" height="{h}">'
+    return False, f'<div class="case-wordmark"><strong>{e(c["name"])}</strong></div>'
+
 def client_card(c, wide=False):
     href = f"/work/{c['slug']}/" if c["slug"] else None
-    media = drawing(DRAW[c["draw"]], caption=False)
-    media = f'<a class="case-media case-media--draw" href="{href}" aria-label="{e(c["name"])} case study">{media}</a>' if href else f'<div class="case-media case-media--draw">{media}</div>'
-    logo = f'<img class="case-mini-logo" src="{c["logo"][0]}" alt="" width="{c["logo"][1]}" height="{c["logo"][2]}">' if c["logo"] else ""
+    white, inner = logo_tile(c)
+    cls = "case-media case-media--white" if white else "case-media"
+    media = f'<a class="{cls}" href="{href}" aria-label="{e(c["name"])} case study">{inner}</a>' if href else f'<div class="{cls}">{inner}</div>'
     more = f'<div class="case-more"><a class="link" href="{href}">Read the case study {ARROW}</a></div>' if href else ""
-    anchor = f' id="{c["name"].lower().replace(" ", "-")}"'
-    return f'''<article class="case{" case--wide" if wide else ""}"{anchor}>
+    anchor = c["name"].lower().replace(" ", "-")
+    tags = "".join(f"<li>{e(t)}</li>" for t in c["tags"])
+    return f'''<article class="case{" case--wide" if wide else ""}" id="{anchor}">
   {media}
   <div class="case-body">
-    <h3>{logo}{e(c["name"])}</h3>
+    <h3>{e(c["name"])}</h3>
     {status_html(c["status"])}
     <p><span class="where">{e(c["where"])}.</span> {e(c["short"])}</p>
-    <ul class="tags">{"".join(f"<li>{e(t)}</li>" for t in c["tags"])}</ul>
+    <ul class="tags">{tags}</ul>
     {more}
   </div>
 </article>'''
+
+def cs_hero(c):
+    white, inner = logo_tile(c)
+    return f'<div class="cs-hero{" cs-hero--white" if white else ""}">{inner}</div>'
 
 PRODUCTS_BLOCK = f'''<a class="case-media ae-tile" href="/products/astroengine/" aria-label="AstroEngine">
   <figure class="shot ae-desktop">
@@ -423,11 +412,7 @@ PRODUCTS_BLOCK = f'''<a class="case-media ae-tile" href="/products/astroengine/"
   <div class="note">
     <div class="note-head"><h3>Seal Social</h3>{status_html(("progress", "In progress"))}</div>
     <p>A social network where everyone is a real, verified person. You see the people you follow, in the order they posted.</p>
-    <ul class="facts-list">
-      <li><span>Accounts</span><span>ID-verified through Persona. The documents never touch our servers.</span></li>
-      <li><span>Price</span><span>Paid, so there are no ads.</span></li>
-      <li><span>Feed</span><span>People you follow, newest first.</span></li>
-    </ul>
+    {drawing(DRAW["seal"], caption=False)}
     <div class="case-more"><a class="link" href="/products/seal-social/">More about Seal Social {ARROW}</a></div>
   </div>
 </div>
@@ -435,9 +420,8 @@ PRODUCTS_BLOCK = f'''<a class="case-media ae-tile" href="/products/astroengine/"
 
 FOUNDER = f'''<section class="section" id="founder" aria-labelledby="founder-h">
   <div class="wrap founder">
-    <img class="founder-photo" src="/assets/img/founder.webp" alt="Anish Wagle smiling on a suspension bridge in the hills of Nepal" width="960" height="1200" loading="lazy">
+    <img class="founder-photo" src="/assets/img/founder.webp" alt="Anish Wagle, founder and CEO of Wagle Universal Solutions" width="960" height="1200" loading="lazy">
     <div class="founder-text">
-      <p class="eyebrow">Who you'll work with</p>
       <h2 id="founder-h">Anish Wagle, founder and CEO</h2>
       <p>I studied computer engineering and spent almost six years as a software engineer before starting Wagle Universal Solutions in 2024. When you work with us, you talk to me: from the first call to the day your system is live, and after.</p>
       <p>Our aim is simple: the best work we can do, at the best price we can give.</p>
@@ -482,7 +466,7 @@ def build():
     <div class="wrap">
       <div class="section-top">
         <h2>Client work</h2>
-        <p>Three businesses in three countries. Their sites belong to them, so instead of screenshots, here is the system we built for each.</p>
+        <p>Three businesses in three countries, from a restaurant back office in Cardiff to a trek booking system in Nepal.</p>
       </div>
       <div class="work">{cards}</div>
     </div>
@@ -525,7 +509,7 @@ def build():
     page("/work/", "Our work · Wagle Universal Solutions",
          "Client work by Wagle Universal Solutions: a restaurant back office in Cardiff, a consultancy website in Australia and a trek booking system in Nepal.",
          head_block([("Home", "/"), ("Work", "/work/")], "Our work",
-                    "Three businesses in three countries, and two products of our own. Each drawing shows the system we built, because the sites belong to our clients.") +
+                    "Three businesses in three countries. Each case study says what we built and what it does for the business.") +
          f'''
   <div class="wrap">
     <div class="work work--page">{"".join(client_card(c, wide=(i == 0)) for i, c in enumerate(CLIENTS))}</div>
@@ -545,7 +529,7 @@ def build():
       <div><dt>Status</dt><dd>{status_html(("live", "Ongoing"))}</dd></div>
       <div><dt>Live site</dt><dd><a class="link" href="https://www.basecampkitchen.uk" rel="noopener">basecampkitchen.uk {OUT}</a></dd></div>
     </dl>
-    {drawing(DRAW["basecamp"])}
+    {cs_hero(CLIENTS[0])}
 {block("Overview", '''<div class="prose">
         <p>Basecamp cooks regional Indian and Himalayan food in Cardiff, slow-cooked with fresh ingredients and no artificial additives. The restaurant seats 110, holds 200 standing, and has a private room for meetings and events.</p>
         <p>A place like that changes every week: a new event, a festival menu, a promotion that runs for a weekend, another award. The website has to keep up without the team waiting on a developer, and the marketing has to bring guests back for each of those moments.</p>
@@ -583,7 +567,7 @@ def build():
       <div><dt>Status</dt><dd>{status_html(("done", "Delivered"))}</dd></div>
       <div><dt>Live site</dt><dd><a class="link" href="https://www.rkeducation.com.au" rel="noopener">rkeducation.com.au {OUT}</a></dd></div>
     </dl>
-    {drawing(DRAW["rk"])}
+    {cs_hero(CLIENTS[1])}
 {block("Overview", '''<div class="prose">
         <p>RK Education helps students with education and visas in Australia. What they needed was a clear website that students and families can trust, that loads quickly on any phone, and that doesn't need anyone to look after it.</p>
         <p>So we built a static site: plain pages with nothing to break, very cheap to host, and nothing to update unless the business changes.</p>
@@ -675,7 +659,7 @@ def build():
         page(f"/services/{s['slug']}/", s["title"], s["desc"],
              head_block([("Home", "/"), ("Services", "/services/"), (s["name"], "")], e(s["name"]), e(s["lede"])) + f'''
   <div class="wrap">
-    {drawing(DRAW[s["draw"]])}
+    {drawing(DRAW[s["draw"]]) if s["draw"] else ""}
 {block("Where we've done it", '<div><ul class="cs-services">' + "".join(f"<li><strong>{'Example' if len(s['what']) == 1 else ['First example', 'Second example'][i]}</strong><span>{e(w)}</span></li>" for i, w in enumerate(s["what"])) + f'</ul><p class="modules-note">{ex}</p></div>')}
 {block("How it runs", STEPS)}
 {block("Technology", stack) if stack else ""}
@@ -692,10 +676,9 @@ def build():
                     "A software company from Nepal, founded in 2024, building for clients in three countries and running products of our own.") + f'''
   <div class="wrap">
     <div class="founder founder--page">
-      <img class="founder-photo" src="/assets/img/founder.webp" alt="Anish Wagle smiling on a suspension bridge in the hills of Nepal" width="960" height="1200">
+      <img class="founder-photo" src="/assets/img/founder.webp" alt="Anish Wagle, founder and CEO of Wagle Universal Solutions" width="960" height="1200">
       <div class="founder-text">
-        <p class="eyebrow">Founder and CEO</p>
-        <h2>Anish Wagle</h2>
+        <h2>Anish Wagle, founder and CEO</h2>
         <p>I studied computer engineering and spent almost six years as a software engineer before starting Wagle Universal Solutions in 2024. When you work with us, you talk to me: from the first call to the day your system is live, and after.</p>
         <p>Our aim is simple: the best work we can do, at the best price we can give.</p>
         <div class="case-more"><a class="link" href="https://anishwagle.com/" rel="noopener">More about Anish (Wagle D. Anish) {OUT}</a></div>

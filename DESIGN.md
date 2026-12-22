@@ -222,6 +222,9 @@ Confident pills with quiet motion.
 ### Closing section
 - Ink background with a white display headline. The email is set large at 500 weight with a 2px crimson underline (hover turns it Crimson on Dark). Phone and reply-time details follow, and the section runs straight into the footer, which carries the company address and registration numbers.
 
+### System drawing (own products only)
+- An inline SVG of how one of our own products works (AstroEngine, Seal Social), drawn in one ink: a 2px ink outline and a small ink dot for what we built, a dashed outline on Warm Tile for outside services, an ink pill for people. Lines draw in once when the drawing scrolls into view; with reduced motion it shows finished. Wide screens read left to right, narrow containers top to bottom. Never used for client work: clients are shown by their original logo (user decision, 2026-12-22).
+
 ### Case-study template
 - In order: breadcrumb; head (display headline and lede); a four-column meta strip of ruled facts; a 21:9 hero tile holding the client's original logo; two-column blocks (headline left, prose or ruled list right, divided by hairlines); and a large "next" link with a crimson arrow. Every new client or product page reuses this template. The privacy page uses its head and blocks too.
 
