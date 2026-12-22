@@ -340,3 +340,25 @@ main + .footer .wrap > div { border-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }
+
+/* ------------------------------------------------ screenshots of our own sites */
+.aw-tile { display: block; }
+.aw-desktop { width: 66%; left: 6%; top: 10%; }
+.aw-phone { width: 19%; right: 7%; top: 14%; border-radius: 14px; }
+.case--wide .aw-desktop { width: 58%; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.shots .shot { position: static; }
+.shots img { display: block; width: 100%; height: auto; }
+.shots--lead { grid-template-columns: 1fr; margin: 0 0 1rem; }
+.shots--phones { grid-template-columns: repeat(2, minmax(0, 300px)); margin-top: var(--gap); }
+.shots--phones .shot { border-radius: 18px; }
+.cs-block .steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .shots { grid-template-columns: 1fr; }
+  .shots--phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-block .steps--3 { grid-template-columns: 1fr; }
+  .aw-desktop { width: 76%; }
+  .aw-phone { width: 24%; right: 5%; }
+}
+a.case-media { text-decoration: none; color: inherit; }
+.cs-block--full { grid-template-columns: 1fr; }

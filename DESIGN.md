@@ -103,16 +103,16 @@ components:
 
 **Creative North Star: "The Work on the Wall"**
 
-Think of a white studio wall with the work hung on it. The page is white and the type is large and near-black. The only things that carry colour are the client logos, in their own colours, and the screenshots of the studio's own product. Everything else is set in Satoshi, ruled with hairlines and held on one shared two-column grid. The system belongs to the category of studio portfolios (craft bar: MetaLab and thoughtbot). It stands out through restraint and through honesty about what the work is, not through ornament.
+Think of a white studio wall with the work hung on it. The page is white and the type is large and near-black. The only things that carry colour are the client logos, in their own colours, and screenshots of sites the studio has full rights to show. Everything else is set in Satoshi, ruled with hairlines and held on one shared two-column grid. The system belongs to the category of studio portfolios (craft bar: MetaLab and thoughtbot). It stands out through restraint and through honesty about what the work is, not through ornament.
 
 Density is generous. Statement headlines are big, sections are spaced wide, and lists of facts are set as ruled rows rather than cards. One dark section closes every page: the contact block, running into the footer. There is one brand colour, rhododendron crimson from Nepal's flag and national flower. It is spent only on things that can be acted on or that are live.
 
-Confirmed rejections: gradients, stock imagery, service-card grids, colour added for its own sake, client website screenshots, and Basecamp promotion designs (marketing is described in words only).
+Confirmed rejections: gradients, stock imagery, service-card grids, colour added for its own sake, screenshots of any client site the studio has no rights to show (decided 2026-12-22: Basecamp, AstroEngine, Seal Social, Prayogsala and anishwagle.com may be shown; RK Education may not; Crystal Himalayans may be shown from its staging site, with sample data only, as the client agreed), and Basecamp promotion designs (marketing is described in words only).
 
 **Key Characteristics:**
 - White page, warm-neutral tiles, near-black ink, one dark closing section.
 - One brand colour (crimson), used only for the primary action, link hover and live status.
-- All other colour comes from the work: original client logos and own-product screenshots.
+- All other colour comes from the work: original client logos and screenshots of sites we have rights to show.
 - Satoshi 400/500/700, with tight negative tracking on headings.
 - Ruled lists (a hairline on top plus row dividers) instead of cards.
 - One shared column gap, so every two-column layout starts its second column on the same line.
@@ -140,7 +140,7 @@ A near-monochrome warm-neutral palette with a single crimson accent. All other c
 ### Named Rules
 **The One Spend Rule.** Crimson appears only on the primary action, link hover, live status and focus. Step numbers, labels and headings stay neutral. Any use of crimson outside that list is wrong.
 
-**The Colour Comes From the Work Rule.** No colour is added for its own sake. Any colour on a page must come from a client's original logo or a screenshot of the studio's own product.
+**The Colour Comes From the Work Rule.** No colour is added for its own sake. Any colour on a page must come from a client's original logo or a screenshot of a site the studio has rights to show.
 
 **The Original Logo Rule.** Client logos are always the original files, in their original colours: never inverted, recoloured, tinted or knocked out. If a logo does not sit well on the warm tile, put it on a white tile with a hairline border instead.
 
@@ -181,7 +181,7 @@ Client work is a two-column grid of tiles. The lead client spans both columns at
 The system is flat by default. Depth comes from tonal layers (white page, warm tile, dark closing section) and from hairline rules. Shadows appear only where something actually floats: the framed product screenshots inside the AstroEngine tile, and the mobile menu dropdown.
 
 ### Shadow Vocabulary
-- **Screenshot lift** (`box-shadow: 0 30px 60px -28px rgba(15,15,15,0.35), 0 1px 3px rgba(15,15,15,0.08)`): own-product screenshot frames resting on a tile.
+- **Screenshot lift** (`box-shadow: 0 30px 60px -28px rgba(15,15,15,0.35), 0 1px 3px rgba(15,15,15,0.08)`): screenshot frames resting on a tile or in a case study's "A closer look" grid.
 - **Menu lift** (`box-shadow: 0 24px 48px -24px rgba(15,15,15,0.3)`): the mobile menu panel.
 
 ### Named Rules

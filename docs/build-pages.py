@@ -114,11 +114,11 @@ DRAW = {
             [{"id": "reading", "label": "The reading", "sub": "Every line points to its verse", "kind": "ours"}],
             [{"id": "reader", "label": "The person reading", "kind": "people"}]],
    "edges": [("bphs", "rules"), ("bphs", "rem"), ("rules", "engine"), ("rem", "engine"), ("engine", "reading"), ("reading", "reader")]},
- "seal": {"id": "d-seal", "alt": "Seal Social: a person verifies their ID through Persona, whose documents never reach our servers, gets a paid account with no ads, and sees only the people they follow, newest first.",
+ "seal": {"id": "d-seal", "alt": "Seal Social: a person checks their ID once with a specialist provider, whose photos never reach us, gets one paid account with no ads, and sees their family and friends in the order they posted.",
    "cols": [[{"id": "person", "label": "A real person", "kind": "people"}],
-            [{"id": "persona", "label": "Persona ID check", "sub": "Documents never touch our servers", "kind": "ext"}],
-            [{"id": "acct", "label": "Verified account", "sub": "Paid, so no ads and no data sold", "kind": "ours"}],
-            [{"id": "feed", "label": "Your feed", "sub": "People you follow, newest first", "kind": "ours"}]],
+            [{"id": "persona", "label": "ID check, once", "sub": "We never receive the photos", "kind": "ext"}],
+            [{"id": "acct", "label": "One verified account", "sub": "$12 a year, no ads, no data sold", "kind": "ours"}],
+            [{"id": "feed", "label": "Your feed", "sub": "Family and friends, in order", "kind": "ours"}]],
    "edges": [("person", "persona"), ("persona", "acct"), ("acct", "feed")]},
 }
 
@@ -302,11 +302,16 @@ CLIENTS = [
    "logo": ("/assets/img/clients/rk-logo.png", 620, 482),
    "short": "A simple static website for an education and visa consultancy: quick to load, cheap to host, nothing to maintain.",
    "tags": ["Website"]},
-  {"slug": None, "name": "Crystal Himalayans", "where": "Nepal", "status": ("progress", "Launching February 2027"),
+  {"slug": "crystal-himalayans", "name": "Crystal Himalayans", "where": "Nepal", "status": ("progress", "Launching February 2027"),
    "logo": None,
-   "short": "A trek catalogue for a Nepal trekking operator: search that copes with typos, an enquiry form on every trek, and a pipeline that takes each enquiry through to a booking.",
+   "short": "A trek catalogue for a Nepal trekking company with trekkers from around the world: search that copes with typos, an enquiry form on every trek, and a pipeline that takes each enquiry through to a booking.",
    "tags": ["Web application", "Content management"]},
+  {"slug": "anishwagle-com", "name": "anishwagle.com", "where": "Our founder's site", "status": ("live", "Live"),
+   "logo": None, "ours": True,
+   "short": "A personal site that works as a digital card: who Anish is, in his own words, with 3D prayer flags, a wall of 51 photos you can open full screen, and a link to everything he builds.",
+   "tags": ["Website", "3D and motion"]},
 ]
+CLIENT_WORK = [c for c in CLIENTS if not c.get("ours")]
 
 SERVICES = [
   {"slug": "web-applications", "name": "Web applications", "line": "Systems your team runs every day, like the back office behind Basecamp's website.",
@@ -315,19 +320,34 @@ SERVICES = [
    "lede": "Back offices, booking and enquiry systems, and the tools your team uses every day, built around how your business actually works.",
    "what": ["The back office behind basecampkitchen.uk: staff update the menu, events, promotions with start and end dates, awards, gallery, reviews, chefs and contact details themselves.",
             "The trek catalogue and enquiry pipeline for Crystal Himalayans: search that copes with typos, an enquiry on every trek, each enquiry tracked to a booking."],
-   "draw": None, "examples": [("Basecamp Indian Kitchen", "/work/basecamp-indian-kitchen/"), ("Crystal Himalayans", "/work/#crystal-himalayans")],
+   "draw": None, "examples": [("Basecamp Indian Kitchen", "/work/basecamp-indian-kitchen/"), ("Crystal Himalayans", "/work/crystal-himalayans/")],
+   "includes": [("A written scope first", "What the system does, who uses it and what it stores, agreed before any code."),
+                ("An admin your staff run", "Your team makes everyday changes themselves, without waiting on a developer."),
+                ("Staff accounts", "Each person signs in with their own account."),
+                ("A staging site", "Every milestone goes up on a real link for you to try before it goes live."),
+                ("Hosting and deployment", "On a managed platform or on your own server, whichever suits you. We set up the servers, the domain and the backups."),
+                ("Training", "A session for whoever will run the admin day to day.")],
    "stack": ["ASP.NET Core MVC", "Next.js", "Payload CMS", "PostgreSQL", "MongoDB Atlas", "Docker", "AWS"],
    "faq": [("Do you work with businesses outside Nepal?", "Yes. Our clients are in the United Kingdom, Australia and Nepal. We work over email and calls, and you click through every milestone on a staging link."),
            ("How is a project priced?", "After a call, we write down what will be built and what won't. You then get a proposal with milestones and a price before any code is written. We aim to do the best work at the best price we can give."),
-           ("What happens after launch?", "We stay on for fixes and changes. Basecamp has worked with us since 2024."),
+           ("Do you build everything at once?", "No. We build the smallest version that lets you start using it, then add the rest in phases. You start getting value sooner, and each phase still gets the polish it deserves."),
+           ("What happens after launch?", "We stay on for fixes and changes. Basecamp has worked with us since 2024. You also get the full source code, so you're never tied to us."),
+           ("Where will it be hosted?", "Wherever suits you. A managed platform takes care of the servers for you; your own private server (a VPS) gives you full control and often costs less as the site grows. We deploy to either."),
            ("Which technologies do you use?", "Whatever suits the job and is easy to keep running. Recent work uses ASP.NET Core, Next.js, Payload CMS, PostgreSQL, MongoDB, Docker and AWS.")]},
   {"slug": "websites", "name": "Websites", "line": "Clear, fast sites that are cheap to host and easy to keep current, like RK Education's.",
    "title": "Website design and development · Wagle Universal Solutions, Nepal",
    "desc": "Fast, clear websites for small businesses, from simple static sites to sites your staff update themselves. Clients in the UK, Australia and Nepal.",
    "lede": "From a simple site that costs almost nothing to run, to one your staff update themselves every week.",
    "what": ["RK Education, Australia: a static website that loads quickly, costs little to host and needs no maintenance.",
-            "Basecamp Indian Kitchen, Cardiff: a restaurant site that staff keep current themselves, with takeaway through Uber Eats and tables through Tock."],
-   "draw": None, "examples": [("RK Education", "/work/rk-education/"), ("Basecamp Indian Kitchen", "/work/basecamp-indian-kitchen/")],
+            "Basecamp Indian Kitchen, Cardiff: a restaurant site that staff keep current themselves, with takeaway through Uber Eats and tables through Tock.",
+            "anishwagle.com, our founder's personal site: 3D prayer flags, scroll-driven motion and a photo wall, still a static site with nothing to maintain."],
+   "draw": None, "examples": [("RK Education", "/work/rk-education/"), ("Basecamp Indian Kitchen", "/work/basecamp-indian-kitchen/"), ("anishwagle.com", "/work/anishwagle-com/")],
+   "includes": [("Works on any phone", "Laid out for small screens first, because that's where most visitors are."),
+                ("Built to be found", "Page titles, descriptions, structured data and a sitemap from day one."),
+                ("Search Console and analytics", "Connected, so you can see who finds you and how."),
+                ("Hosting set up for you", "Domain, hosting and HTTPS configured, on a managed service or your own server, at the lowest running cost that suits the site."),
+                ("Privacy and terms pages", "Your own text, or a standard one you approve."),
+                ("The source code", "Handed over, so the site is yours.")],
    "stack": ["Static HTML", "ASP.NET Core MVC", "Next.js"],
    "faq": [("Static or editable?", "If your content rarely changes, a static site is the fastest and cheapest to run. If it changes every week, like a restaurant's events and offers, you need one your staff can edit. We'll tell you which on the first call."),
            ("How is a project priced?", "After a call, we write down what will be built and what won't. You get a proposal with milestones and a price before any code is written."),
@@ -338,9 +358,15 @@ SERVICES = [
    "desc": "From the first idea to software people use and pay for. Wagle Universal Solutions builds and runs its own products, AstroEngine and Seal Social.",
    "lede": "We build products of our own and run them for real users, so we know what it takes to get from an idea to software people pay for.",
    "what": ["AstroEngine (live): we read all 62 chapters and 4,197 verses of the Brihat Parashara Hora Shastra and turned them into 2,089 rules a computer can check, so every line of a reading points back to its verse.",
-            "Seal Social (in progress): a social network for ID-verified people. Paid, so no ads; you see the people you follow, newest first."],
+            "Seal Social (in progress): a social network where every account is one ID-checked person, $12 a year with no ads, and your feed is your family and friends in the order they posted."],
    "draw": "astro", "examples": [("AstroEngine", "/products/astroengine/"), ("Seal Social", "/products/seal-social/")],
-   "stack": ["Next.js", "PostgreSQL", "Payments", "ID verification"],
+   "includes": [("The smallest version that proves it", "We write down the least the product must do to be worth paying for, and build that first."),
+                ("Payments", "One-off payments, discounts and refunds, as AstroEngine takes them."),
+                ("Sign-in without passwords", "Passkeys, as Seal Social uses."),
+                ("Outside checks", "Services like ID verification, wired in so you keep as little personal data as possible."),
+                ("Many languages", "AstroEngine's readings come in 20."),
+                ("Running it", "We run our own products for real users, and we can run yours.")],
+   "stack": ["Next.js", "TypeScript", "Payload CMS", "PostgreSQL", "Passkeys", "Payments", "ID verification"],
    "faq": [("Can you build our idea from scratch?", "Yes. We start by writing down the smallest version that proves the idea, then build it in milestones you can try on a staging link."),
            ("Will you run it after launch?", "We run our own products for real users, and we can stay on to keep yours running."),
            ("How is a project priced?", "After a call and a written scope, you get a proposal with milestones and a price before any code is written.")]},
@@ -350,13 +376,57 @@ SERVICES = [
    "lede": "Promotions, email campaigns and your online presence, run by the same team that runs your website.",
    "what": ["Basecamp Indian Kitchen: banners and campaigns for seasonal offers, festivals and events, email campaigns to their guest list, and keeping them consistent wherever guests find them online."],
    "draw": None, "examples": [("Basecamp Indian Kitchen", "/work/basecamp-indian-kitchen/")],
+   "includes": [("Seasonal and event promotions", "Festival menus, set menus and events, each with its own dates."),
+                ("Banners on your own site", "Designed for the offer and shown while it runs."),
+                ("Email campaigns", "Sent to your own customer list."),
+                ("Your online presence", "Listings and profiles kept consistent with the site.")],
    "stack": [],
    "faq": [("Why have one team for the site and the marketing?", "A promotion only works if the site shows it on the right dates. When the same team runs both, the offer, the email and the website agree."),
            ("Do you work with businesses outside Nepal?", "Yes. Basecamp is in Cardiff, United Kingdom.")]},
+  {"slug": "seo", "name": "SEO audits and fixes", "line": "An audit of the site you already have, then the fixes, so search engines can find and read it.",
+   "title": "SEO audit and fixes for existing websites · Wagle Universal Solutions",
+   "desc": "We audit existing websites for search problems and fix them: indexing, titles, structured data, speed on phones and broken links. From Nepal, for any country.",
+   "lede": "You already have a website, but people can't find it. We audit it, tell you plainly what's wrong, and fix it.",
+   "what": ["astroengine.ai, our own product: a library of articles, each with its own description, structured data and sitemap entry, checked in Google Search Console.",
+            "wagleus.com, this site: every page has its own title, description and structured data, and the build fails if any link breaks."],
+   "draw": None, "examples": [("AstroEngine", "/products/astroengine/")],
+   "includes": [("Indexing", "Which of your pages Google has, which it skipped, and why."),
+                ("Titles and descriptions", "What each page shows in search results, rewritten where it's missing or weak."),
+                ("Structured data", "Telling search engines what your business is, where, and what each page is about."),
+                ("Speed on phones", "What slows your pages down, and the fixes."),
+                ("Broken links and redirects", "Old addresses that lead nowhere, sent to the right page."),
+                ("A plain-language report", "What we found, what we fixed, and what's left.")],
+   "stack": ["Google Search Console", "Schema.org structured data", "XML sitemaps"],
+   "faq": [("Do I need a new website?", "Usually not. Most fixes are to titles, descriptions, structured data, redirects and speed, on the site you already have. If something can't be fixed without a rebuild, the audit says so."),
+           ("How soon will it show?", "Search engines take weeks to read a site again, so changes show up over weeks, not days. We won't promise a ranking. Nobody honest can."),
+           ("Does it matter what my site is built with?", "Most fixes work on any platform. Some need access to your hosting or your content management system.")]},
 ]
+
+AFTER = '''<ul class="cs-services">
+        <li><strong>Backups</strong><span>On a regular schedule, and a copy before every change to the database.</span></li>
+        <li><strong>Security checks and updates</strong><span>The software under your site kept current.</span></li>
+        <li><strong>Uptime monitoring</strong><span>We know when the site goes down, usually before you do.</span></li>
+        <li><strong>Traffic monitoring</strong><span>We watch how busy it gets, and tell you when it's time for bigger servers.</span></li>
+        <li><strong>Incidents</strong><span>If something breaks, we respond and fix it.</span></li>
+      </ul>
+      <p class="modules-note">All of this is optional. You choose what the plan covers.</p>'''
+
+OWN = '''<div class="prose">
+        <p>When the project is paid for, you get the full source code. If you'd rather host it yourself, or hire another engineer to look after it, you can. We'd rather you stay because the support is good than because you can't leave.</p>
+      </div>'''
 
 
 # ---------------------------------------------------------------- pages
+
+def shot(name, alt, domain=None, w=1440, h=900):
+    bar = f'<div class="shot-bar"><i></i><i></i><i></i>{domain}</div>' if domain else ''
+    return f'<figure class="shot">{bar}<img src="/assets/shots/{name}.webp" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"></figure>'
+
+def closer_look(prefix, domain, alts, phone_alt):
+    """Four desktop screenshots in a 2x2 grid, then one phone screenshot."""
+    grid = "".join(shot(f"{prefix}-{i + 1}", a, domain) for i, a in enumerate(alts))
+    phone = shot(f"{prefix}-m", phone_alt, None, 600, 1298)
+    return block("A closer look", f'<div class="shots">{grid}</div><div class="shots shots--phones">{phone}</div>', "cs-block--full")
 
 def status_html(s):
     k, t = s
@@ -369,10 +439,21 @@ def logo_tile(c):
         return white, f'<img class="case-logo{" case-logo--rk" if white else ""}" src="{src}" alt="{e(c["name"])} logo" width="{w}" height="{h}">'
     return False, f'<div class="case-wordmark"><strong>{e(c["name"])}</strong></div>'
 
+AW_TILE = '''<figure class="shot aw-desktop"><div class="shot-bar"><i></i><i></i><i></i>anishwagle.com</div><img src="/assets/shots/anishwagle-hero.webp" alt="anishwagle.com: the name Wagle D. Anish over Himalayan peaks, with prayer flags carrying his titles" width="1440" height="900" loading="lazy"></figure>
+  <figure class="shot aw-phone"><img src="/assets/shots/anishwagle-m-gallery.webp" alt="anishwagle.com on a phone: the photo wall" width="600" height="1298" loading="lazy"></figure>'''
+
+CH_TILE = '''<figure class="shot aw-desktop"><div class="shot-bar"><i></i><i></i><i></i>staging.crystalhimalayatreks.com</div><img src="/assets/shots/crystal-1.webp" alt="Crystal Himalayans: Nepal's trails, planned in the detail that matters, with a trek search box" width="1440" height="900" loading="lazy"></figure>
+  <figure class="shot aw-phone"><img src="/assets/shots/crystal-m2.webp" alt="A Crystal Himalayans trek page on a phone" width="600" height="1298" loading="lazy"></figure>'''
+SHOT_TILES = {"anishwagle-com": AW_TILE, "crystal-himalayans": CH_TILE}
+
 def client_card(c, wide=False):
     href = f"/work/{c['slug']}/" if c["slug"] else None
     white, inner = logo_tile(c)
+    if c["slug"] in SHOT_TILES:
+        white, inner = False, SHOT_TILES[c["slug"]]
     cls = "case-media case-media--white" if white else "case-media"
+    if c["slug"] in SHOT_TILES:
+        cls += " aw-tile"
     media = f'<a class="{cls}" href="{href}" aria-label="{e(c["name"])} case study">{inner}</a>' if href else f'<div class="{cls}">{inner}</div>'
     more = f'<div class="case-more"><a class="link" href="{href}">Read the case study {ARROW}</a></div>' if href else ""
     anchor = c["name"].lower().replace(" ", "-")
@@ -411,7 +492,7 @@ PRODUCTS_BLOCK = f'''<a class="case-media ae-tile" href="/products/astroengine/"
   </div>
   <div class="note">
     <div class="note-head"><h3>Seal Social</h3>{status_html(("progress", "In progress"))}</div>
-    <p>A social network where everyone is a real, verified person. You see the people you follow, in the order they posted.</p>
+    <p>A social network where every account is one real, ID-checked person. $12 a year with no ads, and your feed is your family and friends, in the order they posted.</p>
     {drawing(DRAW["seal"], caption=False)}
     <div class="case-more"><a class="link" href="/products/seal-social/">More about Seal Social {ARROW}</a></div>
   </div>
@@ -423,7 +504,7 @@ FOUNDER = f'''<section class="section" id="founder" aria-labelledby="founder-h">
     <img class="founder-photo" src="/assets/img/founder.webp" alt="Anish Wagle, founder and CEO of Wagle Universal Solutions" width="960" height="1200" loading="lazy">
     <div class="founder-text">
       <h2 id="founder-h">Anish Wagle, founder and CEO</h2>
-      <p>I studied computer engineering and spent almost six years as a software engineer before starting Wagle Universal Solutions in 2024. When you work with us, you talk to me: from the first call to the day your system is live, and after.</p>
+      <p>I studied computer engineering and spent almost six years as a software engineer before starting Wagle Universal Solutions in 2024. I lead a small team, and when you work with us, you talk to me: from the first call to the day your system is live, and after.</p>
       <p>Our aim is simple: the best work we can do, at the best price we can give.</p>
       <div class="case-more"><a class="link" href="/about/">About the company {ARROW}</a><a class="link" href="https://anishwagle.com/" rel="noopener">More about Anish {OUT}</a></div>
     </div>
@@ -431,15 +512,23 @@ FOUNDER = f'''<section class="section" id="founder" aria-labelledby="founder-h">
 </section>'''
 
 STEPS = '''<ol class="steps">
-  <li><h3>A call, then a written scope</h3><p>We agree in writing what is being built, and what is not, before any code.</p></li>
-  <li><h3>A proposal with milestones</h3><p>Fixed stages, each ending in something you can see and approve, with the price agreed up front.</p></li>
-  <li><h3>A staging site to click through</h3><p>You try every milestone on a real link before it goes live.</p></li>
-  <li><h3>Launch, then we keep it running</h3><p>We stay on after launch for fixes and changes.</p></li>
+  <li><h3>A call, then a written scope</h3><p>We agree in writing what is being built, and what is not, before any code. Changes later are quoted by email before we start them.</p></li>
+  <li><h3>The smallest useful version first</h3><p>We build the core that lets you start working or earning, then finish the rest in phases, each with the polish it deserves.</p></li>
+  <li><h3>Milestones you click through</h3><p>Each phase, with its price agreed up front, ends on a staging link you try before it goes live.</p></li>
+  <li><h3>Launch, and the code is yours</h3><p>Fixes after launch, a maintenance plan if you want one, and the full source code either way.</p></li>
 </ol>'''
+STEPS_NOTE = "This is our usual structure. We shape it around what each client needs."
+
+WHY = '''<ul class="cs-services why">
+        <li><strong>You talk to the founder</strong><span>From the first call to launch and after, you deal with the person responsible for the work.</span></li>
+        <li><strong>Earning sooner</strong><span>The smallest useful version goes live first, so the project starts paying for itself while we build the rest.</span></li>
+        <li><strong>The code is yours</strong><span>Full source code on handover. Host it yourself or hire someone else to look after it if you want.</span></li>
+        <li><strong>We run software ourselves</strong><span>AstroEngine is live and we run it ourselves, so we build what we know how to keep running.</span></li>
+      </ul>'''
 
 def build():
     # ---------- home
-    cards = "".join(client_card(c, wide=(i == 0)) for i, c in enumerate(CLIENTS))
+    cards = "".join(client_card(c, wide=(i == 0 or c.get("ours"))) for i, c in enumerate(CLIENTS))
     services = "".join(f'<li><a href="/services/{s["slug"]}/"><h3>{e(s["name"])}</h3><p>{e(s["line"])}</p>{ARROW}</a></li>' for s in SERVICES)
     page("/", "Wagle Universal Solutions · Software company in Nepal",
          "Software company from Nepal building web applications, websites and products for clients in the UK, Australia and Nepal, and products of our own.",
@@ -466,7 +555,7 @@ def build():
     <div class="wrap">
       <div class="section-top">
         <h2>Client work</h2>
-        <p>Three businesses in three countries, from a restaurant back office in Cardiff to a trek booking system in Nepal.</p>
+        <p>Three businesses in three countries, from a restaurant back office in Cardiff to a trek booking system in Nepal, and our founder's own site.</p>
       </div>
       <div class="work">{cards}</div>
     </div>
@@ -493,9 +582,18 @@ def build():
     <div class="wrap">
       <div class="section-top">
         <h2>How a project runs</h2>
-        <p>Every project, large or small, runs through the same four steps.</p>
+        <p>{STEPS_NOTE}</p>
       </div>
       {STEPS}
+    </div>
+  </section>
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-top">
+        <h2>Why clients work with us</h2>
+        <p>What you get from a small company that builds and runs its own software.</p>
+      </div>
+      {WHY}
     </div>
   </section>
   {FOUNDER}
@@ -506,19 +604,29 @@ def build():
   </section>''', ld=[{"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Wagle Universal Solutions", "publisher": {"@id": ORG_ID}}])
 
     # ---------- work index
-    page("/work/", "Our work · Wagle Universal Solutions",
-         "Client work by Wagle Universal Solutions: a restaurant back office in Cardiff, a consultancy website in Australia and a trek booking system in Nepal.",
+    page("/work/", "Case studies: websites and web apps · Wagle Universal Solutions",
+         "Work by Wagle Universal Solutions: a restaurant back office in Cardiff, a consultancy site in Australia, a trek booking system in Nepal and a 3D personal site.",
          head_block([("Home", "/"), ("Work", "/work/")], "Our work",
-                    "Three businesses in three countries. Each case study says what we built and what it does for the business.") +
+                    "Three businesses in three countries, and our founder's own site. Each case study says what we built, how, and what it does.") +
          f'''
   <div class="wrap">
-    <div class="work work--page">{"".join(client_card(c, wide=(i == 0)) for i, c in enumerate(CLIENTS))}</div>
+    <div class="work work--page">{"".join(client_card(c, wide=(i == 0 or c.get("ours"))) for i, c in enumerate(CLIENTS))}</div>
+{block("At a glance", '''<ul class="cs-services">
+        <li><strong>Basecamp Indian Kitchen</strong><span>Cardiff, United Kingdom, since June 2024. A restaurant website, a back office the staff use to change it themselves, and their promotions and email marketing. <a class="link" href="/work/basecamp-indian-kitchen/">Case study</a></span></li>
+        <li><strong>RK Education</strong><span>Australia. A static website for an education and visa consultancy: quick on any phone, cheap to host, nothing to maintain. <a class="link" href="/work/rk-education/">Case study</a></span></li>
+        <li><strong>Crystal Himalayans</strong><span>Nepal, for trekkers from around the world, launching February 2027. A trek catalogue with typo-tolerant search, a page for every trek, and an enquiry pipeline the company runs from its admin. <a class="link" href="/work/crystal-himalayans/">Case study</a></span></li>
+        <li><strong>anishwagle.com</strong><span>Our founder's own site. A static page with 3D prayer flags, a story that moves as you scroll, and 51 photos you can open full screen. <a class="link" href="/work/anishwagle-com/">Case study</a></span></li>
+      </ul>''')}
+{block("What the work has in common", '''<div class="prose">
+        <p>Every project starts with the smallest version that does the job, so the client can start using it sooner. A consultancy that needs a clear website gets a static site. A restaurant that changes its offers every week gets a back office. A trekking company that answers the same questions every day gets a catalogue that answers them first.</p>
+        <p>When a project is paid for, the client gets the full source code. Read more about <a class="link" href="/services/">our services</a> or how we <a class="link" href="/about/">work</a>.</p>
+      </div>''')}
 {next_link("Our own products", "/products/")}
   </div>''', ld=[crumbs_ld([("Home", "/"), ("Work", "/work/")])], contact_title="Need something like this?")
 
     # ---------- Basecamp
     b = CLIENTS[0]
-    page("/work/basecamp-indian-kitchen/", "Restaurant website and back office, Cardiff · Basecamp Indian Kitchen case study",
+    page("/work/basecamp-indian-kitchen/", "Restaurant website and back office, Cardiff · Case study",
          "How Wagle Universal Solutions built basecampkitchen.uk and the back office Basecamp Indian Kitchen's staff use to run it, and runs their marketing.",
          head_block([("Home", "/"), ("Work", "/work/"), ("Basecamp Indian Kitchen", "")], "Basecamp Indian Kitchen",
                     "Their website, the back office behind it, and their marketing.") + f'''
@@ -542,13 +650,30 @@ def build():
       </ul>''')}
 {block("What staff run themselves", '''<div>
         <ul class="modules">
-          <li>Hero section, including both buttons</li><li>Menu items</li><li>Events</li><li>Promotions, with start and end dates</li>
-          <li>Awards</li><li>Gallery</li><li>About section</li><li>Home banners and carousel</li>
-          <li>Chefs and team</li><li>Reviews and feedback</li><li>Contact details</li><li>Site settings and staff accounts</li>
+          <li>Home banners</li><li>Menu</li><li>Takeaway</li><li>Pre-theatre menu</li>
+          <li>What's on: offers and news</li><li>Special events</li><li>Private events</li><li>Reservations</li>
+          <li>Awards</li><li>Gallery</li><li>Team</li><li>About and contact details</li>
         </ul>
         <p class="modules-note">Takeaway links out to Uber Eats. Delivery and table bookings link out to Tock.</p>
       </div>''')}
-{block("Stack", '<ul class="stack-list"><li>ASP.NET Core MVC</li><li>MongoDB Atlas</li><li>Docker</li><li>AWS</li></ul>')}
+{block("Why a back office, not a developer", '''<div class="prose">
+        <p>If every change waits on a developer, the site falls behind, and a promotion that goes up late is a promotion lost. With the back office, the staff who know about a change make it themselves, the same day: a new dish, a new award, photos from last weekend.</p>
+      </div>''')}
+{block("How a seasonal offer goes out", '''<ol class="steps steps--3">
+        <li><h3>Staff add it, with dates</h3><p>This Christmas it was a set menu, running from 6 November to 25 December 2026.</p></li>
+        <li><h3>The site shows it</h3><p>It appears under Latest News and Promotions on the home page, with its dates.</p></li>
+        <li><h3>We market it</h3><p>Banners and an email campaign to the guest list, built around the same offer.</p></li>
+      </ol>''')}
+{block("What guests find", '''<div>
+        <ul class="modules">
+          <li>Home</li><li>About</li><li>News and promotions</li><li>Awards</li>
+          <li>Menu</li><li>Takeaway</li><li>Theatre meal</li><li>Events</li>
+          <li>Team</li><li>Gallery</li><li>Contact</li><li>Book a table, on every page</li>
+        </ul>
+      </div>''')}
+{closer_look("basecamp", "basecampkitchen.uk", ["The home page in December: a Christmas banner under the Base Camp logo and a menu with Book a Table", "Latest News and Promotions, showing the Christmas Set Menu with its dates", "Our Awards: the restaurant's 2026 awards, each one added by staff", "Private dining, venue hire and catering, each with its own photo"], "basecampkitchen.uk on a phone")}
+{block("The back office", '<div class="shots">' + shot("basecamp-admin-1", "The website report: visitors, Book a Table clicks, menu views and event bookings over 30 days, with visitors by device", "basecampkitchen.uk/admin") + shot("basecamp-admin-2", "Reservations for a special event, grouped by night, with covers booked, dietary notes and a Seat button for each party", "basecampkitchen.uk/admin") + shot("basecamp-admin-3", "Editing the Takeaway page, with a live preview of the page beside the form", "basecampkitchen.uk/admin") + shot("basecamp-admin-4", "Special events: which ones are live, in the main menu or taking bookings, with dates and seats", "basecampkitchen.uk/admin") + '</div><p class="modules-note">Staff run all of this themselves, with no developer in the loop. Guest names in these screenshots are made up.</p>', "cs-block--full")}
+{block("Stack", '<ul class="stack-list"><li>Next.js</li><li>React</li><li>Supabase</li><li>PostgreSQL</li></ul>')}
 {block("Services used", '<p class="prose"><a class="link" href="/services/web-applications/">Web applications</a> · <a class="link" href="/services/websites/">Websites</a> · <a class="link" href="/services/marketing/">Marketing</a></p>')}
 {next_link("Next: RK Education", "/work/rk-education/")}
   </div>''', ld=[crumbs_ld([("Home", "/"), ("Work", "/work/"), ("Basecamp Indian Kitchen", "/work/basecamp-indian-kitchen/")]),
@@ -556,7 +681,7 @@ def build():
          contact_title="Need something like this?")
 
     # ---------- RK
-    page("/work/rk-education/", "Website for an education and visa consultancy, Australia · RK Education case study",
+    page("/work/rk-education/", "Education consultancy website, Australia · Case study",
          "A fast static website for RK Education, an education and visa consultancy in Australia: quick to load, cheap to host and nothing to maintain.",
          head_block([("Home", "/"), ("Work", "/work/"), ("RK Education", "")], "RK Education",
                     "A simple website for an education and visa consultancy in Australia.") + f'''
@@ -569,31 +694,141 @@ def build():
     </dl>
     {cs_hero(CLIENTS[1])}
 {block("Overview", '''<div class="prose">
-        <p>RK Education helps students with education and visas in Australia. What they needed was a clear website that students and families can trust, that loads quickly on any phone, and that doesn't need anyone to look after it.</p>
-        <p>So we built a static site: plain pages with nothing to break, very cheap to host, and nothing to update unless the business changes.</p>
+        <p>RK Education and Visa Services, incorporated in 2019, helps students study abroad: counselling, choosing a university and course, the paperwork for the application and the visa, and getting ready for interviews.</p>
+        <p>What they needed was a clear website that students and families can trust, that loads quickly on any phone, and that doesn't need anyone to look after it. So we built a static site: plain pages with nothing to break, very cheap to host, and nothing to update unless the business changes.</p>
+      </div>''')}
+{block("What's on the site", '''<div>
+        <ul class="modules">
+          <li>Home</li><li>About</li><li>Study abroad</li><li>Contact</li>
+        </ul>
+        <p class="modules-note">Each of their services has its own section: expert counselling, student profiling, standardised tests, university and course selection, documentation and visa applications, interview preparation and internships.</p>
+      </div>''')}
+{block("Who it's for", '''<div class="prose">
+        <p>Students and their families, deciding who to trust with a study-abroad application. They want to know what help is on offer, from counselling and choosing a course to the visa and the interview, and how to get in touch. The site gives each of those services its own section.</p>
       </div>''')}
 {block("Why static", '''<ul class="cs-services">
         <li><strong>Quick to load</strong><span>Plain pages with nothing to wait for.</span></li>
         <li><strong>Cheap to host</strong><span>No server or database to pay for.</span></li>
         <li><strong>Nothing to maintain</strong><span>No plugins or updates to keep up with.</span></li>
       </ul>''')}
+{block("Stack", '<ul class="stack-list"><li>Static HTML</li><li>Bootstrap</li><li>JavaScript</li></ul>')}
+{block("What it shows about us", '''<div class="prose">
+        <p>Not every business needs an app. A consultancy's website has one job: to tell a student and their family who they are dealing with, what help they can get, and how to get in touch. A static site does that on any phone, and costs almost nothing to keep online.</p>
+        <p>We suggest the smallest thing that does the job, and build more only when the business needs it. See <a class="link" href="/services/websites/">websites</a>, or a larger build for <a class="link" href="/work/basecamp-indian-kitchen/">Basecamp Indian Kitchen</a>.</p>
+      </div>''')}
 {block("Services used", '<p class="prose"><a class="link" href="/services/websites/">Websites</a></p>')}
-{next_link("Next: Basecamp Indian Kitchen", "/work/basecamp-indian-kitchen/")}
+{next_link("Next: Crystal Himalayans", "/work/crystal-himalayans/")}
   </div>''', ld=[crumbs_ld([("Home", "/"), ("Work", "/work/"), ("RK Education", "/work/rk-education/")]),
                  {"@type": "CreativeWork", "name": "RK Education website", "creator": {"@id": ORG_ID}, "url": SITE + "/work/rk-education/", "about": {"@type": "Organization", "name": "RK Education", "url": "https://www.rkeducation.com.au"}}],
          contact_title="Need a website like this?")
 
+    # ---------- Crystal Himalayans
+    page("/work/crystal-himalayans/", "Trekking company website in Nepal · Case study",
+         "The trek catalogue and enquiry system we are building for Crystal Himalayans, a Nepal trekking operator: typo-tolerant search, day-by-day treks, enquiries.",
+         head_block([("Home", "/"), ("Work", "/work/"), ("Crystal Himalayans", "")], "Crystal Himalayans",
+                    "A trek catalogue and enquiry system for a Nepal trekking company whose trekkers come from around the world.") + f'''
+  <div class="wrap">
+    <dl class="cs-meta">
+      <div><dt>Location</dt><dd>Nepal</dd></div>
+      <div><dt>Customers</dt><dd>Trekkers from around the world</dd></div>
+      <div><dt>Work</dt><dd>Web application</dd></div>
+      <div><dt>Status</dt><dd>{status_html(("progress", "On staging, with sample data"))}</dd></div>
+      <div><dt>Launch</dt><dd>February 2027</dd></div>
+      <div><dt>Domain</dt><dd><a class="link" href="https://www.crystalhimalayatreks.com" rel="noopener">crystalhimalayatreks.com {OUT}</a></dd></div>
+    </dl>
+    <div class="shots shots--lead">{shot("crystal-1", "The Crystal Himalayans home page: Nepal's trails, planned in the detail that matters, with a trek search box", "staging.crystalhimalayatreks.com")}</div>
+{block("Overview", '''<div class="prose">
+        <p>Crystal Himalayans is a Nepali company that runs treks in Nepal for travellers from around the world. Until now, anyone planning a trek had to contact them to learn how hard a route is, what happens each day, or what guidance comes with it.</p>
+        <p>The new website answers those questions on its own. A trekker can research and compare treks, then send an enquiry in one visit, and the company gets a second way to be found alongside the referrals it already has.</p>
+        <p>Until launch, <a class="link" href="https://www.crystalhimalayatreks.com" rel="noopener">crystalhimalayatreks.com</a> shows a coming-soon page that points trekkers to the company directly.</p>
+      </div>''')}
+{block("A closer look", '<div class="shots">' + shot("crystal-2", "Trekking routes: search by trek, region or what you're after, with filters for region, difficulty, duration and rating", "staging.crystalhimalayatreks.com") + shot("crystal-3", "The Annapurna Base Camp Trek page: route, price, region, duration, difficulty and rating", "staging.crystalhimalayatreks.com") + shot("crystal-4", "A day-by-day itinerary next to the Enquire about this trek button", "staging.crystalhimalayatreks.com") + shot("crystal-5", "Destinations: every region, with how many treks run there", "staging.crystalhimalayatreks.com") + '</div><div class="shots shots--phones">' + shot("crystal-m", "The home page on a phone", None, 600, 1298) + shot("crystal-m2", "A trek page on a phone", None, 600, 1298) + '</div><p class="modules-note">From the staging site, with sample treks and enquiries. Nothing here is live yet: features may change before launch, more will be added, and the photos and copy change when the company sends its own.</p>', "cs-block--full")}
+{block("What a trekker gets", '''<ul class="cs-services">
+        <li><strong>Search that forgives typos</strong><span>Type a trek or a place the way you'd spell it, and still find it. Filter by price, location, difficulty, duration and rating.</span></li>
+        <li><strong>Browse by destination</strong><span>Every trek in a region, in one list.</span></li>
+        <li><strong>A full page for every trek</strong><span>Photo gallery, route and difficulty, a day-by-day itinerary, what's included and what isn't, notes to read before you go, and the guidance on offer.</span></li>
+        <li><strong>An enquiry on every trek</strong><span>Name, phone or WhatsApp, email, travel date, group size and a message. No account and no payment.</span></li>
+        <li><strong>A blog and a newsletter</strong><span>Written by the company, with share buttons on every page.</span></li>
+      </ul>''')}
+{block("What the company runs", '''<ul class="cs-services">
+        <li><strong>Treks</strong><span>Add, edit and remove treks from the admin panel.</span></li>
+        <li><strong>Guides</strong><span>A list of guides, and one assigned to each booking. The admin is warned if that guide is already booked on overlapping dates.</span></li>
+        <li><strong>An enquiry pipeline</strong><span>Each enquiry moves through New, Lead, In Progress, Booked or Cancelled, so nothing is lost.</span></li>
+        <li><strong>An alert for every enquiry</strong><span>An email with a link that opens WhatsApp straight to the person who asked, because a fast reply often wins the booking.</span></li>
+      </ul>''')}
+{block("The back office", '<div class="shots">' + shot("crystal-admin-1", "Admin dashboard: new enquiries waiting for a reply with a WhatsApp button, the pipeline by status, and the catalogue counts", "staging.crystalhimalayatreks.com/admin") + shot("crystal-admin-2", "The enquiries list: trek, travel date, status and assigned guide", "staging.crystalhimalayatreks.com/admin") + shot("crystal-admin-3", "One enquiry: travellers, message, status, assigned guide and a guide availability warning", "staging.crystalhimalayatreks.com/admin") + shot("crystal-admin-4", "Editing a trek: name, region, difficulty, duration, price, rating and cover image", "staging.crystalhimalayatreks.com/admin") + '</div><p class="modules-note">From the staging site, with sample enquiries. Features may change before launch. Once live, the company runs all of this itself, with no developer in the loop.</p>', "cs-block--full")}
+{block("How we're building it", '''<div class="prose">
+        <p>Trek pages are generated ahead of time and refreshed when the admin publishes a change, so they load fast and search engines can read every one. Each trek page has its own description and structured data.</p>
+        <p>While the company settles on its logo, we picked working colours for the site, and both can be swapped later without a rebuild. Until the real treks, photos and itineraries arrive, the system runs on sample data, and the client reviews it on a staging site.</p>
+      </div>''')}
+{block("Stack", '<ul class="stack-list"><li>Next.js</li><li>Payload CMS</li><li>PostgreSQL</li></ul>')}
+{block("Services used", '<p class="prose"><a class="link" href="/services/web-applications/">Web applications</a> · <a class="link" href="/services/websites/">Websites</a></p>')}
+{next_link("Next: anishwagle.com", "/work/anishwagle-com/")}
+  </div>''', ld=[crumbs_ld([("Home", "/"), ("Work", "/work/"), ("Crystal Himalayans", "/work/crystal-himalayans/")]),
+                 {"@type": "CreativeWork", "name": "Crystal Himalayans trek catalogue and enquiry system", "creator": {"@id": ORG_ID}, "url": SITE + "/work/crystal-himalayans/", "about": {"@type": "Organization", "name": "Crystal Himalayans", "url": "https://www.crystalhimalayatreks.com", "address": {"@type": "PostalAddress", "addressCountry": "NP"}}}],
+         contact_title="Need something like this?")
+
+    # ---------- anishwagle.com
+    sh = lambda n, alt, w=1440, h=900, bar=True: (f'<figure class="shot">' + ('<div class="shot-bar"><i></i><i></i><i></i>anishwagle.com</div>' if bar else '') + f'<img src="/assets/shots/anishwagle-{n}.webp" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy"></figure>')
+    page("/work/anishwagle-com/", "Personal website with 3D and motion · Case study",
+         "How we built anishwagle.com: a static personal site with 3D prayer flags, scroll-driven motion, a 51-photo wall that opens full screen, and nothing to maintain.",
+         head_block([("Home", "/"), ("Work", "/work/"), ("anishwagle.com", "")], "anishwagle.com",
+                    "Our founder's personal site: a digital card that introduces him the way he'd introduce himself.") + f'''
+  <div class="wrap">
+    <dl class="cs-meta">
+      <div><dt>Work</dt><dd>Personal website</dd></div>
+      <div><dt>Launched</dt><dd>December 2026</dd></div>
+      <div><dt>Status</dt><dd>{status_html(("live", "Live"))}</dd></div>
+      <div><dt>Live site</dt><dd><a class="link" href="https://anishwagle.com/" rel="noopener">anishwagle.com {OUT}</a></dd></div>
+    </dl>
+    <div class="shots shots--lead">{sh("hero", "The opening: the name Wagle D. Anish over Himalayan peaks, a portrait on a cord, and prayer flags printed with the titles Engineer, Entrepreneur, Creator and Philosopher")}</div>
+{block("Overview", '''<div class="prose">
+        <p>A personal site is the page people find when they search your name, and the link you send after you meet someone. Most are a photo and a list of jobs. This one is a story told in the person's own voice: what the D in his name stands for, why he left a career at 28, how he means to spend his life, and where he stands.</p>
+        <p>It ends where a business card would: a short introduction and a link to every company and project he runs, so whoever finds him can find the rest.</p>
+      </div>''')}
+{block("More than a static page", '''<ul class="cs-services">
+        <li><strong>3D prayer flags</strong><span>Drawn live in the browser, printed with his titles like woodblock prints on cotton. The prints are generated in code, not downloaded as images.</span></li>
+        <li><strong>A story that moves as you scroll</strong><span>The portrait swings onto its cord, the flags drift past, and the sky darkens toward dusk as the story goes on.</span></li>
+        <li><strong>A wall of 51 photos</strong><span>Each one drifts at its own speed, so the wall has depth. Click or tap any photo to see it full screen, then step through with the arrow keys or a swipe.</span></li>
+        <li><strong>Cloth from code</strong><span>The woven backgrounds are drawn by the browser, so they cost nothing to download.</span></li>
+        <li><strong>A calm version</strong><span>Visitors who ask their device for less motion get the whole story, still.</span></li>
+        <li><strong>Found by name</strong><span>Structured data ties the person to his company and every project, so search engines connect them.</span></li>
+      </ul>''')}
+{block("A closer look", '''<div class="shots">''' + sh("dee", "The D section: a paragliding photo beside the story of the D in his name") + sh("gallery", "The photo wall: dozens of photos pinned at slight angles on a green cloth background") + sh("release", "The motto, I am the experiment, over a photo of him standing at the edge of a lake") + sh("ports", "Where the experiments land: a short introduction with his roles and links to each project") + '''</div>
+      <div class="shots shots--phones">''' + sh("m-hero", "The opening on a phone", 600, 1298, False) + sh("m-gallery", "The photo wall on a phone", 600, 1298, False) + '''</div>''', "cs-block--full")}
+{block("Nothing to maintain", '''<div class="prose">
+        <p>For all that, it is a static site: plain files with no server and no database, hosted on GitHub Pages with HTTPS on its own domain. There is nothing to update and nothing to break.</p>
+      </div>''')}
+{block("Stack", '<ul class="stack-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>three.js</li><li>GSAP</li><li>Lenis</li><li>GitHub Pages</li></ul>')}
+{block("Want one like it?", '<p class="prose">A site like this works for founders, consultants, artists and anyone whose name is their business. See <a class="link" href="/services/websites/">websites</a>, or email us.</p>')}
+{next_link("Next: Basecamp Indian Kitchen", "/work/basecamp-indian-kitchen/")}
+  </div>''', ld=[crumbs_ld([("Home", "/"), ("Work", "/work/"), ("anishwagle.com", "/work/anishwagle-com/")]),
+                 {"@type": "CreativeWork", "name": "anishwagle.com", "creator": {"@id": ORG_ID}, "url": SITE + "/work/anishwagle-com/", "about": {"@id": PERSON_ID}}],
+         contact_title="Want a site like this?")
+
     # ---------- products
     page("/products/", "Our own products · Wagle Universal Solutions",
-         "Products built and run by Wagle Universal Solutions: AstroEngine, astrology readings that cite their sources, and Seal Social, a social network for verified people.",
+         "Software we build and run ourselves: AstroEngine, astrology readings that cite their sources, and Seal Social, a social network for ID-verified people.",
          head_block([("Home", "/"), ("Products", "/products/")], "Our own products",
                     "We build and run software of our own. It's how we know what it takes to keep software running after launch.") + f'''
   <div class="wrap">
     {PRODUCTS_BLOCK}
+{block("Why a software company builds its own products", '''<div class="prose">
+        <p>Building for a client ends at launch. Running a product doesn't: payments fail, people sign in from new devices, readers arrive in languages you didn't plan for, and something breaks at night. We run AstroEngine and Seal Social ourselves, so we deal with all of that first-hand.</p>
+        <p>What we learn there goes into client work: passkeys for sign-in, payments, readings in 20 languages, admin panels staff can use, backups and monitoring.</p>
+      </div>''')}
+{block("What each one involved", '''<ul class="cs-services">
+        <li><strong>AstroEngine</strong><span>A rule engine built from 4,197 verses, readings in 20 languages, birthplaces down to the village, payments for a $9.99 PDF reading, and a library of articles. <a class="link" href="/products/astroengine/">How we built it</a></span></li>
+        <li><strong>Seal Social</strong><span>Sign-in with passkeys instead of passwords, an ID check where we never receive the photos, and a $12 yearly membership that comes with five accounts to give. <a class="link" href="/products/seal-social/">How we're building it</a></span></li>
+      </ul>''')}
+{block("Built in Prayogsala", f'''<div class="prose">
+        <p>Prayogsala, our R&amp;D wing, is Nepali for laboratory: it's where we try ideas in public before they become products. Seal Social is being built in public on the Prayogsala YouTube channel.</p>
+        <p><a class="link" href="https://prayogsala.com/" rel="noopener">prayogsala.com {OUT}</a></p>
+      </div>''')}
 {next_link("Client work", "/work/")}
   </div>''', ld=[crumbs_ld([("Home", "/"), ("Products", "/products/")])])
 
-    page("/products/astroengine/", "AstroEngine · A rule engine for Vedic astrology, built by Wagle Universal Solutions",
+    page("/products/astroengine/", "AstroEngine: Vedic astrology software that cites its sources",
          "How we built AstroEngine: 4,197 verses of the Brihat Parashara Hora Shastra turned into 2,089 checkable rules, so every line of a reading cites its verse.",
          head_block([("Home", "/"), ("Products", "/products/"), ("AstroEngine", "")], "AstroEngine",
                     "Vedic astrology readings that cite their sources, built from one classical text.") + f'''
@@ -602,6 +837,7 @@ def build():
       <div><dt>Status</dt><dd>{status_html(("live", "Live"))}</dd></div>
       <div><dt>Built in</dt><dd>Prayogsala, our R&amp;D wing</dd></div>
       <div><dt>Source text</dt><dd>Brihat Parashara Hora Shastra</dd></div>
+      <div><dt>Languages</dt><dd>20</dd></div>
       <div><dt>Live site</dt><dd><a class="link" href="https://www.astroengine.ai" rel="noopener">astroengine.ai {OUT}</a></dd></div>
     </dl>
     {drawing(DRAW["astro"])}
@@ -613,43 +849,77 @@ def build():
         <p>We read every chapter of the Brihat Parashara Hora Shastra and turned each statement about a birth chart into a rule a computer can check. The engine applies those rules to a birth chart, and every line of the reading cites its verse.</p>
         <div class="figures"><div><strong>62</strong><span>chapters</span></div><div><strong>4,197</strong><span>verses</span></div><div><strong>2,089</strong><span>rules</span></div><div><strong>134</strong><span>remedies</span></div></div>
       </div>''')}
+{block("What a visitor gets", '''<ul class="cs-services">
+        <li><strong>A free reading in a minute or two</strong><span>Written from their own chart, with no account, in English or 19 other languages.</span></li>
+        <li><strong>Birth places down to villages</strong><span>Typed the way people say them, with coordinates as a fallback.</span></li>
+        <li><strong>Their planets' years</strong><span>A timeline of which period they're in and when the next one opens.</span></li>
+        <li><strong>A full reading, if it rings true</strong><span>Every part of life, year by year, sent as a PDF for $9.99, every line traced to its verse.</span></li>
+        <li><strong>A library to learn from</strong><span>Articles on the planets, the signs, dashas and the partner chart.</span></li>
+      </ul>''')}
+{block("Rules it keeps", '''<ul class="cs-services">
+        <li><strong>No fear</strong><span>No curses, no doom dates, no "you will".</span></li>
+        <li><strong>Nothing to buy after</strong><span>It never sells gemstones or paid rituals.</span></li>
+        <li><strong>Says what it doesn't know</strong><span>"Not in the text" is an answer it gives.</span></li>
+      </ul>
+      <p class="modules-note">Sidereal zodiac, Lahiri ayanamsa, whole-sign houses, and one text: the Brihat Parashara Hora Shastra.</p>''')}
+{closer_look("astroengine", "astroengine.ai", ["The home page: the free personal reading form, in any of 20 languages", "A timeline of the planets' years, from the founder's sample chart", "Start free, go deeper: the free reading and the $9.99 full reading", "A start-here library for newcomers, and common questions"], "astroengine.ai on a phone: the free reading form")}
+{block("Stack", '<ul class="stack-list"><li>TypeScript rule engine</li><li>Next.js</li><li>Payload CMS</li><li>PostgreSQL</li><li>Payments</li></ul>')}
 {block("What it shows about us", '<p class="prose">Turning a 62-chapter text into rules that hold up is careful, slow work, and it is the same work as turning a business\'s rules into software that behaves correctly. We do both the same way: read everything, write it down, and make every rule checkable.</p>')}
 {next_link("Seal Social", "/products/seal-social/")}
   </div>''', ld=[crumbs_ld([("Home", "/"), ("Products", "/products/"), ("AstroEngine", "/products/astroengine/")]),
                  {"@type": "WebApplication", "name": "AstroEngine", "url": "https://astroengine.ai/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web", "creator": {"@id": ORG_ID}}])
 
-    page("/products/seal-social/", "Seal Social · A social network for verified people, by Wagle Universal Solutions",
-         "Seal Social is a social network where everyone is an ID-verified person, paid so there are no ads, with a feed of the people you follow, newest first.",
+    page("/products/seal-social/", "Seal Social: a social network for ID-verified people",
+         "Seal Social is a social network where every account is one ID-checked person: $12 a year, no ads, no data sold, and a feed of your family and friends in order.",
          head_block([("Home", "/"), ("Products", "/products/"), ("Seal Social", "")], "Seal Social",
-                    "A social network where everyone is a real, verified person.") + f'''
+                    "A social network where every account is one real, ID-checked person.") + f'''
   <div class="wrap">
     <dl class="cs-meta">
-      <div><dt>Status</dt><dd>{status_html(("progress", "In progress"))}</dd></div>
+      <div><dt>Status</dt><dd>{status_html(("progress", "Invited testers only"))}</dd></div>
       <div><dt>Built in</dt><dd>Prayogsala, our R&amp;D wing</dd></div>
-      <div><dt>Price</dt><dd>Paid, no ads</dd></div>
+      <div><dt>Price</dt><dd>$12 a year, with five accounts to give</dd></div>
       <div><dt>Site</dt><dd><a class="link" href="https://seal.social/" rel="noopener">seal.social {OUT}</a></dd></div>
     </dl>
     {drawing(DRAW["seal"])}
-{block("How it works", '''<ul class="cs-services">
-        <li><strong>Accounts</strong><span>ID-verified through Persona. The documents never touch our servers.</span></li>
-        <li><strong>Price</strong><span>Paid, so there are no ads and nothing to sell about you.</span></li>
-        <li><strong>Feed</strong><span>The people you follow, in the order they posted.</span></li>
+{block("The problem", '''<div class="prose">
+        <p>On most social apps, many accounts aren't people, an algorithm picks what you see to keep you scrolling, and the company earns by selling ads against what it knows about you. A checkmark you can buy only proves someone paid.</p>
+        <p>Seal Social is paid for by its members instead, and every promise it makes comes with a way to check it.</p>
+      </div>''')}
+{block("Five promises", '''<ul class="cs-services">
+        <li><strong>One real person, one account</strong><span>Everyone checks a government ID once, so someone you block stays blocked.</span></li>
+        <li><strong>Your feed is your friends, in order</strong><span>No suggestions. When you're caught up, it says so.</span></li>
+        <li><strong>No ads, no data for sale</strong><span>Membership is the only income. No trackers or analytics anywhere.</span></li>
+        <li><strong>We check your ID once, then let it go</strong><span>A specialist provider runs the check, and we never receive the photos.</span></li>
+        <li><strong>You can leave with everything</strong><span>Download what you've posted and delete your account whenever you want.</span></li>
       </ul>''')}
+{block("What it keeps", '''<ul class="cs-services">
+        <li><strong>Kept</strong><span>Real name, country, birth year, and one-way fingerprints of the ID number and of the name and birth date, which can't be turned back into either.</span></li>
+        <li><strong>Never kept</strong><span>Photos of the ID, the selfie and video, and the document number.</span></li>
+      </ul>''')}
+{block("What exists today", '''<ul class="cs-services">
+        <li><strong>Built, October 2026</strong><span>The founding list, sign-in with a passkey and no password, your page in four styles, posts, photos and articles for the world or just your friends, and leaving with everything.</span></li>
+        <li><strong>Next</strong><span>The ID check. Nobody from outside joins until it works, because without it the seal would mean nothing.</span></li>
+      </ul>''')}
+{closer_look("seal", "seal.social", ["The seal.social home page: a social network for real people, with the founding list", "The promises, each with a way to check it yourself", "What Seal Social keeps about you, and what it never keeps", "Where the $12 goes, line by line, for you and five gifts"], "seal.social on a phone")}
+{block("Stack", '<ul class="stack-list"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Passkeys</li><li>ID verification</li></ul>')}
+{block("What it shows about us", '<p class="prose">Privacy designed in from the start: keep the least personal data the product can work with, store a one-way fingerprint instead of an ID number, and write every promise so a user can check it.</p>')}
 {next_link("AstroEngine", "/products/astroengine/")}
   </div>''', ld=[crumbs_ld([("Home", "/"), ("Products", "/products/"), ("Seal Social", "/products/seal-social/")]),
                  {"@type": "WebApplication", "name": "Seal Social", "url": "https://seal.social/", "applicationCategory": "SocialNetworkingApplication", "operatingSystem": "Web", "creator": {"@id": ORG_ID}}])
 
     # ---------- services
     page("/services/", "Services · Wagle Universal Solutions",
-         "What Wagle Universal Solutions does: web applications, websites, product development and marketing, for businesses in the UK, Australia and Nepal.",
+         "What Wagle Universal Solutions does: web applications, websites, product development, marketing and SEO fixes, for businesses in the UK, Australia and Nepal.",
          head_block([("Home", "/"), ("Services", "/services/")], "What we do",
                     "Each of these is something we already do for a client or for ourselves.") + f'''
   <div class="wrap">
     <ul class="services services--links">{services}</ul>
     <section class="section" id="process" style="padding-bottom:0">
-      <div class="section-top"><h2>How a project runs</h2><p>Every project, large or small, runs through the same four steps.</p></div>
+      <div class="section-top"><h2>How a project runs</h2><p>{STEPS_NOTE}</p></div>
       {STEPS}
     </section>
+{block("The code is yours", OWN)}
+{block("After launch, if you want us", AFTER)}
   </div>''', ld=[crumbs_ld([("Home", "/"), ("Services", "/services/")])])
 
     for s in SERVICES:
@@ -660,8 +930,11 @@ def build():
              head_block([("Home", "/"), ("Services", "/services/"), (s["name"], "")], e(s["name"]), e(s["lede"])) + f'''
   <div class="wrap">
     {drawing(DRAW[s["draw"]]) if s["draw"] else ""}
-{block("Where we've done it", '<div><ul class="cs-services">' + "".join(f"<li><strong>{'Example' if len(s['what']) == 1 else ['First example', 'Second example'][i]}</strong><span>{e(w)}</span></li>" for i, w in enumerate(s["what"])) + f'</ul><p class="modules-note">{ex}</p></div>')}
+{block("Where we've done it", '<div><ul class="cs-services">' + "".join(f"<li><strong>{'Example' if len(s['what']) == 1 else ['First example', 'Second example', 'Third example'][i]}</strong><span>{e(w)}</span></li>" for i, w in enumerate(s["what"])) + f'</ul><p class="modules-note">{ex}</p></div>')}
+{block("What you get", '<ul class="cs-services">' + "".join(f"<li><strong>{e(a)}</strong><span>{e(b)}</span></li>" for a, b in s["includes"]) + '</ul>')}
 {block("How it runs", STEPS)}
+{block("The code is yours", OWN)}
+{block("After launch, if you want us", AFTER)}
 {block("Technology", stack) if stack else ""}
 {block("Questions", faq_html)}
 {next_link("See all our work", "/work/")}
@@ -670,7 +943,7 @@ def build():
                      faq_ld], contact_title="Tell us what you need")
 
     # ---------- about
-    page("/about/", "About Wagle Universal Solutions · Software company in Lalitpur, Nepal",
+    page("/about/", "About Wagle Universal Solutions · Software company, Nepal",
          "Wagle Universal Solutions Pvt. Ltd. is a software company registered in Lalitpur, Nepal, founded in 2024 by Anish Wagle. Its R&D wing is Prayogsala.",
          head_block([("Home", "/"), ("About", "/about/")], "About us",
                     "A software company from Nepal, founded in 2024, building for clients in three countries and running products of our own.") + f'''
@@ -679,14 +952,17 @@ def build():
       <img class="founder-photo" src="/assets/img/founder.webp" alt="Anish Wagle, founder and CEO of Wagle Universal Solutions" width="960" height="1200">
       <div class="founder-text">
         <h2>Anish Wagle, founder and CEO</h2>
-        <p>I studied computer engineering and spent almost six years as a software engineer before starting Wagle Universal Solutions in 2024. When you work with us, you talk to me: from the first call to the day your system is live, and after.</p>
+        <p>I studied computer engineering and spent almost six years as a software engineer before starting Wagle Universal Solutions in 2024. I lead a small team, and when you work with us, you talk to me: from the first call to the day your system is live, and after.</p>
         <p>Our aim is simple: the best work we can do, at the best price we can give.</p>
         <div class="case-more"><a class="link" href="https://anishwagle.com/" rel="noopener">More about Anish (Wagle D. Anish) {OUT}</a></div>
       </div>
     </div>
 {block("Mission", '<blockquote class="pull">We build software and systems that make people\'s work simpler, and we build them to keep working for years, not months.</blockquote>')}
+{block("How we work", WHY)}
 {block("What we do", '<ul class="cs-services">' + "".join(f'<li><strong><a class="link" href="/services/{s["slug"]}/">{e(s["name"])}</a></strong><span>{e(s["line"])}</span></li>' for s in SERVICES) + '</ul>')}
-{block("Prayogsala, our R&amp;D wing", f'<div class="prose"><p>Prayogsala, Nepali for laboratory, is where we try ideas in public before they become products. AstroEngine and Seal Social both started there.</p><p><a class="link" href="https://prayogsala.com/" rel="noopener">prayogsala.com {OUT}</a></p></div>')}
+{block("Our clients", '<ul class="cs-services">' + "".join(f'<li><strong><a class="link" href="/work/{c["slug"]}/">{e(c["name"])}</a></strong><span>{e(c["where"])}. {e(c["short"])}</span></li>' for c in CLIENT_WORK) + '</ul>')}
+{block("Prayogsala, our R&amp;D wing", f'<div class="prose"><p>Prayogsala, Nepali for laboratory, is where we try ideas in public before they become products. AstroEngine and Seal Social both started there, and Seal Social is being built in public on the Prayogsala YouTube channel.</p><p><a class="link" href="https://prayogsala.com/" rel="noopener">prayogsala.com {OUT}</a></p></div>')}
+{block("Prayogsala, up close", '<div class="shots">' + shot("prayogsala-1", "The Prayogsala home page: I quit my job at 28 to get my life back", "prayogsala.com") + shot("prayogsala-2", "The films: every experiment is filmed before it counts", "prayogsala.com") + '</div><div class="shots shots--phones">' + shot("prayogsala-m", "prayogsala.com on a phone", None, 600, 1298) + '</div>', "cs-block--full")}
 {block("The company", '''<dl class="cs-meta cs-meta--plain">
         <div><dt>Name</dt><dd>Wagle Universal Solutions Pvt. Ltd.</dd></div>
         <div><dt>Founded</dt><dd>2024</dd></div>
@@ -715,7 +991,9 @@ def build():
         <li><strong>When</strong><span>Any date you're working towards.</span></li>
         <li><strong>Budget</strong><span>A rough range, if you have one. It helps us suggest the right size of solution.</span></li>
       </ul>''')}
+{block("Already have a website?", '<p class="prose">Send us its address. We\'ll start with an <a class="link" href="/services/seo/">audit</a> and tell you plainly what we\'d fix, and what we wouldn\'t.</p>')}
 {block("What happens next", STEPS)}
+{block("The code is yours", OWN)}
   </div>''', ld=[crumbs_ld([("Home", "/"), ("Contact", "/contact/")]),
                  {"@type": "ContactPage", "url": SITE + "/contact/", "mainEntity": {"@id": ORG_ID}}], contact_title="Ready when you are")
 
