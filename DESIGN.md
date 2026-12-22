@@ -111,7 +111,7 @@ Confirmed rejections: gradients, stock imagery, service-card grids, colour added
 
 **Key Characteristics:**
 - White page, warm-neutral tiles, near-black ink, one dark closing section.
-- One brand colour (crimson), used only for the primary action, link hover, live status and the refusal crosses.
+- One brand colour (crimson), used only for the primary action, link hover and live status.
 - All other colour comes from the work: original client logos and own-product screenshots.
 - Satoshi 400/500/700, with tight negative tracking on headings.
 - Ruled lists (a hairline on top plus row dividers) instead of cards.
@@ -122,7 +122,7 @@ Confirmed rejections: gradients, stock imagery, service-card grids, colour added
 A near-monochrome warm-neutral palette with a single crimson accent. All other colour comes from the work.
 
 ### Primary
-- **Rhododendron Crimson** (crimson): used for the primary button ("Email us"), the hover colour of text links and breadcrumbs, the dot on live status marks, the refusal crosses, the "next case" arrow, the underline of the contact email, and the focus ring. Nothing else.
+- **Rhododendron Crimson** (crimson): used for the primary button ("Email us"), the hover colour of text links and breadcrumbs, the dot on live status marks, the "next case" arrow, the underline of the contact email, and the focus ring. Nothing else.
 - **Deep Crimson** (crimson-deep): primary button hover only.
 - **Crimson on Dark** (crimson-on-dark): a lighter crimson for link hover inside the dark closing section, where the base crimson lacks contrast.
 
@@ -138,7 +138,7 @@ A near-monochrome warm-neutral palette with a single crimson accent. All other c
 - **Dark Rule** (dark-line) and **Dark Muted Text** (dark-text-2): dividers and secondary text inside the dark section.
 
 ### Named Rules
-**The One Spend Rule.** Crimson appears only on the primary action, link hover, live status, the refusal crosses and focus. Step numbers, labels and headings stay neutral. Any use of crimson outside that list is wrong.
+**The One Spend Rule.** Crimson appears only on the primary action, link hover, live status and focus. Step numbers, labels and headings stay neutral. Any use of crimson outside that list is wrong.
 
 **The Colour Comes From the Work Rule.** No colour is added for its own sake. Any colour on a page must come from a client's original logo or a screenshot of the studio's own product.
 
@@ -155,7 +155,7 @@ A near-monochrome warm-neutral palette with a single crimson accent. All other c
 - **Display** (700, clamp(2.9rem, 7.4vw, 6rem), 0.98, -0.04em): the page headline (home hero, case-study and privacy heads, 404) and the closing "Have a project in mind?". Max width 13 to 15ch, with balanced wrapping.
 - **Headline** (700, clamp(2.2rem, 4.6vw, 3.75rem), 1.04, -0.035em): section titles ("Client work", "What we do"). Case-study block titles step down to clamp(1.6rem, 2.8vw, 2.25rem). Service rows use clamp(1.5rem, 2.8vw, 2.25rem).
 - **Title** (700, clamp(1.3rem, 1.9vw, 1.6rem), 1.15, -0.025em): work-tile names, product names and note titles. Process steps use 1.2rem.
-- **Statement** (500, clamp(1.75rem, 3.4vw, 2.75rem), 1.18, -0.03em): the belief quote, max 22ch. The case-study pull quote and the contact email use the same large, medium-weight voice.
+- **Statement** (500, clamp(1.75rem, 3.4vw, 2.75rem), 1.18, -0.03em): the mission quote, max 24ch. The case-study pull quote and the contact email use the same large, medium-weight voice.
 - **Lede** (400, clamp(1.15rem, 1.7vw, 1.4rem), 1.5): the sentence under a page headline, in Ink 2, max 34ch.
 - **Body** (400, 1.0625rem, 1.6): paragraphs in Ink 2, held to 40 to 62ch. Case-study prose is 1.08rem, max 62ch.
 - **Label** (500, 0.82 to 0.88rem): status marks, tags, step numbers, figure captions and fact labels. Sentence case, no uppercase tracking.
@@ -169,9 +169,9 @@ A near-monochrome warm-neutral palette with a single crimson accent. All other c
 
 Content sits in a centred column (max 1320px) with a fluid side gutter of clamp(1rem, 4vw, 3rem). Sections are separated by clamp(5.5rem, 12vw, 10rem). When two sections follow each other, the second drops its top padding so the space is never doubled.
 
-The spine of the layout is a grid of two equal columns. It is used for the hero foot (lede and actions on the left, facts list on the right), every section top (headline left, short paragraph right, aligned to the bottom), service rows, the belief block, and every case-study block. All of them share one column gap (`--gap`, clamp(1.5rem, 3vw, 2.5rem)), so the second column starts on the same vertical line everywhere on the page. Four-up grids (process steps, case-study meta, AstroEngine figures) use the same gap.
+The spine of the layout is a grid of two equal columns. It is used for the hero foot (lede and actions on the left, facts list on the right), every section top (headline left, short paragraph right, aligned to the bottom), service rows, the founder block, and every case-study block. All of them share one column gap (`--gap`, clamp(1.5rem, 3vw, 2.5rem)), so the second column starts on the same vertical line everywhere on the page. Four-up grids (process steps, case-study meta, AstroEngine figures) use the same gap.
 
-Client work is a two-column grid of tiles. The lead client spans both columns at 16:7; the others are 4:3. At 1000px, four-up grids drop to two and the belief and case-study blocks stack. At 760px everything becomes one column, the nav collapses into a pill-shaped "Menu" disclosure, wide tiles switch to 4:3, and hero buttons go full width.
+Client work is a two-column grid of tiles. The lead client spans both columns at 16:7; the others are 4:3. At 1000px, four-up grids drop to two and the founder and case-study blocks stack. At 760px everything becomes one column, the nav collapses into a pill-shaped "Menu" disclosure, wide tiles switch to 4:3, and hero buttons go full width.
 
 ### Named Rules
 **The Shared Gutter Rule.** Every two-column layout uses `--gap` as its column gap. A second column that does not line up with the second column above it is a bug.
@@ -214,7 +214,7 @@ Confident pills with quiet motion.
 - **Caption:** title and status on one line, then the description in Ink 2, then outlined pill tags, then links.
 
 ### Ruled list
-- A Strong Hairline top rule and Hairline row dividers. Labels are in Ink 3; values are in ink at 500 weight. Used for the hero facts, Seal Social facts, services, process steps (with grey leading-zero numbers), refusals (with crimson crosses), case-study meta and modules.
+- A Strong Hairline top rule and Hairline row dividers. Labels are in Ink 3; values are in ink at 500 weight. Used for the hero facts, services, process steps (with grey leading-zero numbers), case-study meta and modules.
 
 ### Navigation
 - Sticky and 76px tall: white at 94% opacity with a 12px blur, and a hairline underneath once the page scrolls. It holds the logo mark (multiply blend) with the name and a small grey sub-line. Links are 500 weight in Ink 2, turning ink on hover or for the current page, and the small primary button sits at the end. Below 760px, a pill-shaped "Menu" disclosure opens a white rounded panel with the menu lift.
@@ -231,7 +231,7 @@ Confident pills with quiet motion.
 ## Do's and Don'ts
 
 ### Do:
-- **Do** spend crimson only on the primary action, link hover, live status, refusal crosses and focus.
+- **Do** spend crimson only on the primary action, link hover, live status and focus.
 - **Do** show client logos as the original files in their original colours. Move a logo to a white tile with a hairline border rather than altering it.
 - **Do** use `--gap` as the column gap for every two-column and four-column layout so second columns line up.
 - **Do** set lists of facts as ruled rows (Strong Hairline on top, Hairline between rows), not cards.
