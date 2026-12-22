@@ -32,11 +32,14 @@ link from WhatsApp or email.
 
 ## Product Purpose
 
-A proof-of-work brochure. The founder sends one link after a referral or a first call and it
-does the convincing. A visitor should leave believing the company has delivered real software
+A proof-of-work site with two jobs (user decision, 2026-12-22): the link the founder sends
+after a referral, and a site that people searching for a software company like ours can find
+on Google. A visitor should leave believing the company has delivered real software
 for businesses like theirs, builds and runs its own products, holds itself to written
-standards, and can be reached with one email. It is not a lead-generation or search-ranking
-site; search matters only for the company's own name and for link previews in chat apps.
+standards, and can be reached with one email. Each service, client and product has its own page so it can rank. Projects cost thousands of dollars and are
+not impulse buys, so contact stays phone and email only: no form, because nobody would check
+it (user decision, 2026-12-22). Positioning in the founder's words: we build the best, at the
+best price.
 
 Client work funds the company's own products. The site shows both halves but does not state
 the funding model on client-facing pages.
@@ -45,8 +48,7 @@ the funding model on client-facing pages.
 
 A small software company from Nepal that delivers client projects in Nepal and abroad and
 also builds its own products: AstroEngine (live) and Seal Social (in progress). The own-product
-work is the proof a typical agency or freelancer cannot truthfully claim. The company also
-publishes written standards from its constitution, including what it refuses to build.
+work is the proof a typical agency or freelancer cannot truthfully claim.
 
 ## Operating Context
 
@@ -57,8 +59,8 @@ publishes written standards from its constitution, including what it refuses to 
   terms. Structure and copy rules in `docs/SITE_PLAN.md` §5.
 - Two separate groups on the site, visibly different: "Clients we have worked for" and "Our
   own products".
-- Contact is email only (support@wagleus.com) plus the business phone +977 974-083-1677. No
-  contact form.
+- Contact is email (support@wagleus.com) and the business phone +977 974-083-1677. No
+  contact form, ever (user decision, 2026-12-22).
 - Links will mostly be pasted into WhatsApp, LinkedIn and email, so every page needs a proper
   title, description and Open Graph image.
 - Analytics: none today. The privacy page says so; update it if analytics are ever added.
@@ -81,7 +83,7 @@ publishes written standards from its constitution, including what it refuses to 
   - RK Education, Australia: a simple static website for an education and visa consultancy
     (rkeducation.com.au). Year unconfirmed.
   - Crystal Himalayans, Nepal: trek catalogue and enquiry system, Next.js, Payload CMS,
-    PostgreSQL. In progress, not launched; currently runs on placeholder trek content. Shown
+    PostgreSQL. In progress, expected in production February 2027; not launched; currently runs on placeholder trek content. Shown
     by name and scope only until launch, and only with written client consent.
 - Own products:
   - AstroEngine, live at astroengine.ai: a rule engine for the Brihat Parashara Hora
@@ -89,9 +91,12 @@ publishes written standards from its constitution, including what it refuses to 
     remedies extracted.
   - Seal Social (seal.social, formerly the working name Sealchat), in progress: an ID-verified, paid, ad-free
     social network with no algorithmic feed.
-- Prayogsala is the R&D arm under which AstroEngine and Seal Social were built, but
-  prayogsala.com is now the founder's personal build-in-public and YouTube site. It is
-  mentioned once, on the About page, and clients are never routed through it.
+- Prayogsala is the R&D wing of Wagle Universal Solutions, where AstroEngine and Seal Social
+  were built; prayogsala.com is also the founder's build-in-public and YouTube site. Named as
+  the R&D wing on About and in the products section, with a link (user decision, 2026-12-22).
+- Founder: Anish Wagle (Wagle D. Anish), Founder and CEO. His own page is anishwagle.com; the
+  site links to it from the founder section and About. Shared JSON-LD @ids:
+  https://anishwagle.com/#person and https://wagleus.com/#organization.
 - The 12 former free developer tools are removed.
 - Client work is shown by name, live link and a written description of what was built (for
   Basecamp, the back office and everything it manages). No client screenshots: the work that
@@ -110,8 +115,8 @@ publishes written standards from its constitution, including what it refuses to 
 - Mission, vision and values appear in the plain client-facing wording drafted in
   `docs/SITE_PLAN.md` §4. The canonical text stays in
   `Wagle Universal Solutions/00_Foundation/Mission_Vision_Values.md`.
-- A short "what we will and will not build" section draws on constitution §1.2 and §3.4. The
-  trust, lineage, equity, governance and defense material stays off the site.
+- Nothing from the company constitution appears on the site, including the "what we will
+  not build" list: the constitution is not public yet (user decision, 2026-12-22).
 - Social: LinkedIn (wagle-universal-solutions), Facebook (WagleUniversalSolutions).
 
 ## Evidence on Hand
@@ -133,6 +138,4 @@ publishes written standards from its constitution, including what it refuses to 
 - Small-team honesty: say "we" for the company and name the founder plainly; never imply a
   team, an office, or a scale that does not exist.
 - Clients and own products are different kinds of proof and are presented separately.
-- Written standards are a differentiator: what the company will not build is shown, not
-  buried.
 - Built for the chat-app link: fast on a phone, previews well, readable in one sitting.

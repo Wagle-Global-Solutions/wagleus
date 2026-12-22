@@ -4,5 +4,8 @@ exclude:
   - DESIGN.md
   - docs/
   - README.md
+# Source files kept in the repo but not served: the brand logo pack and the full-size founder photo.
+  - "assets/img/WUSPL Logo/"
+  - assets/img/founder.jpg
 include:
   - .well-known
