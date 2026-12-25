@@ -106,14 +106,14 @@ def drawing(d, caption=True):
     return f'<figure class="sys-figure" data-draw>{_svg(d, True)}{_svg(d, False)}{legend}</figure>'
 
 DRAW = {
- "astro": {"id": "d-astro", "alt": "AstroEngine: 62 chapters and 4,197 verses of the Brihat Parashara Hora Shastra became 2,089 rules and 134 remedies; the engine applies them to a birth chart and every line of the reading cites its verse.",
-   "cols": [[{"id": "bphs", "label": "Brihat Parashara Hora Shastra", "sub": "62 chapters, 4,197 verses", "kind": "plain"}],
-            [{"id": "rules", "label": "2,089 rules", "sub": "Every chart statement, made checkable", "kind": "ours"},
+ "astro": {"id": "d-astro", "alt": "AstroEngine: two Sanskrit texts, the Brihat Parashara Hora Shastra and the Muhurta Chintamani, became 2,349 rules and 134 remedies in our own rule language. The engine finds and weighs what applies to a chart, a language model writes only from the verses it is handed, and every line of the reading points to its verse.",
+   "cols": [[{"id": "texts", "label": "Two Sanskrit texts", "sub": "BPHS and the Muhurta Chintamani", "kind": "plain"}],
+            [{"id": "rules", "label": "2,349 rules", "sub": "In our own rule language", "kind": "ours"},
              {"id": "rem", "label": "134 remedies", "kind": "ours"}],
-            [{"id": "engine", "label": "AstroEngine", "sub": "Applies the rules to a birth chart", "kind": "ours"}],
-            [{"id": "reading", "label": "The reading", "sub": "Every line points to its verse", "kind": "ours"}],
-            [{"id": "reader", "label": "The person reading", "kind": "people"}]],
-   "edges": [("bphs", "rules"), ("bphs", "rem"), ("rules", "engine"), ("rem", "engine"), ("engine", "reading"), ("reading", "reader")]},
+            [{"id": "engine", "label": "AstroEngine", "sub": "Finds and weighs what applies to a chart", "kind": "ours"}],
+            [{"id": "llm", "label": "A language model", "sub": "Writes only from the verses it is handed", "kind": "ext"}],
+            [{"id": "reading", "label": "The reading", "sub": "Every line points to its verse", "kind": "ours"}]],
+   "edges": [("texts", "rules"), ("texts", "rem"), ("rules", "engine"), ("rem", "engine"), ("engine", "llm"), ("llm", "reading")]},
  "seal": {"id": "d-seal", "alt": "Seal Social: a person checks their ID once with a specialist provider, whose photos never reach us, gets one paid account with no ads, and sees their family and friends in the order they posted.",
    "cols": [[{"id": "person", "label": "A real person", "kind": "people"}],
             [{"id": "persona", "label": "ID check, once", "sub": "We never receive the photos", "kind": "ext"}],
@@ -357,7 +357,7 @@ SERVICES = [
    "title": "Software product development · Wagle Universal Solutions, Nepal",
    "desc": "From the first idea to software people use and pay for. Wagle Universal Solutions builds and runs its own products, AstroEngine and Seal Social.",
    "lede": "We build products of our own and run them for real users, so we know what it takes to get from an idea to software people pay for.",
-   "what": ["AstroEngine (live): we read all 62 chapters and 4,197 verses of the Brihat Parashara Hora Shastra and turned them into 2,089 rules a computer can check, so every line of a reading points back to its verse. A second text, the Muhurta Chintamani, now runs a free kundali milan and a muhurat calendar.",
+   "what": ["AstroEngine (live): we read all 62 chapters and 4,197 verses of the Brihat Parashara Hora Shastra and turned them into 2,103 rules a computer can check, so every line of a reading points back to its verse. A second text, the Muhurta Chintamani, now runs a free kundali milan and a muhurat calendar.",
             "Seal Social (in progress): a social network where every account is one ID-checked person, $12 a year with no ads, and your feed is your family and friends in the order they posted."],
    "draw": "astro", "examples": [("AstroEngine", "/products/astroengine/"), ("Seal Social", "/products/seal-social/")],
    "includes": [("The smallest version that proves it", "We write down the least the product must do to be worth paying for, and build that first."),
@@ -487,7 +487,7 @@ PRODUCTS_BLOCK = f'''<a class="case-media ae-tile" href="/products/astroengine/"
     <h3>AstroEngine</h3>
     {status_html(("live", "Live"))}
     <p>Vedic astrology that cites its sources. We turned every statement about a birth chart in the Brihat Parashara Hora Shastra into a rule a computer can check, so every line of a reading points back to its verse. A second text, the Muhurta Chintamani, runs the free kundali milan and a muhurat calendar.</p>
-    <div class="figures"><div><strong>62</strong><span>chapters</span></div><div><strong>4,197</strong><span>verses</span></div><div><strong>2,089</strong><span>rules</span></div><div><strong>134</strong><span>remedies</span></div></div>
+    <div class="figures"><div><strong>62</strong><span>chapters</span></div><div><strong>4,197</strong><span>verses</span></div><div><strong>2,103</strong><span>rules</span></div><div><strong>134</strong><span>remedies</span></div></div>
     <div class="case-more"><a class="link" href="/products/astroengine/">How we built it {ARROW}</a><a class="link" href="https://www.astroengine.ai" rel="noopener">astroengine.ai {OUT}</a></div>
   </div>
   <div class="note">
@@ -848,8 +848,36 @@ def build():
 {block("What we built", '''<div class="prose">
         <p>We read every chapter of the Brihat Parashara Hora Shastra and turned each statement about a birth chart into a rule a computer can check. The engine applies those rules to a birth chart, and every line of the reading cites its verse.</p>
         <p>Later we added a second text, the Muhurta Chintamani, written around 1600 and still the classic on choosing a good time and on matching a couple. Its chapter on marriage runs the kundali milan, and its rules for each rite run the muhurat calendar. The same rule holds: every verdict shows its verse, and if the text doesn't say it, neither do we.</p>
-        <div class="figures"><div><strong>62</strong><span>chapters</span></div><div><strong>4,197</strong><span>verses</span></div><div><strong>2,089</strong><span>rules</span></div><div><strong>134</strong><span>remedies</span></div></div>
+        <div class="figures"><div><strong>62</strong><span>chapters</span></div><div><strong>4,197</strong><span>verses</span></div><div><strong>2,103</strong><span>rules</span></div><div><strong>134</strong><span>remedies</span></div></div>
       </div>''')}
+{block("Our own rule language", '''<div class="prose">
+        <p>A verse like "if the lord of the lagna is in the 10th or the 4th" is a condition about a chart, so we wrote a small language for such conditions. Each one is a tree in JSON: <em>all</em>, <em>any</em>, <em>not</em> and <em>at least</em> nest over placements, aspects, dignity, strength, the running dasha and more, and <em>exists</em> handles "any planet that&hellip;".</p>
+        <p>The hard part was where things are counted from. Most of the text counts houses from somewhere other than the ascendant: the 6th from the dasha lord, a kendra from the Moon, the 5th from the Karakamsha, the ascendant of the navamsha chart. The language makes each of those a reference frame, so a house number inside a rule means what the verse meant.</p>
+        <p>Every rule names the verses it came from, its topics and whether the result is good or hard, and a cancelling rule can annul another. A JSON Schema is generated from the language itself and validates all 2,103 rules from the first book and 246 from the Muhurta Chintamani.</p>
+      </div>''')}
+{block("Where AI is used, and where it isn't", '''<div class="prose">
+        <p>A language model never decides what a chart says. Code finds which rules hold, weighs them and picks the verses; the model only puts them into words.</p>
+        <p><strong>Reading the text.</strong> A model helped turn verses into rules, constrained to the generated schema so it could only write conditions the engine can run. Every rule was then validated and checked against its verse, chapter by chapter, and the record of each chapter is kept.</p>
+        <p><strong>Writing the reading.</strong> The paid reading is written one page at a time. The model gets the verses in the book's own words, the placements behind them and the engine's weighing. It may not name a placement, a date or a remedy it was not given, and may not turn a hard verse into good news.</p>
+        <p><strong>Twenty languages.</strong> Readings and the kundali milan are translated by a model, and the numbers are checked after translation.</p>
+        <p><strong>Ask AstroEngine.</strong> One call sorts a message: which person, which part of life, which rite. The answer comes from the engine's lines for that chart. Code then checks the wording and sends it back for a rewrite, up to twice. A message from someone who may be in danger gets a fixed reply that no model writes.</p>
+      </div>''')}
+{block("Unknown is not false", '''<div class="prose">
+        <p>Every condition answers yes, no or unknown. Without a birth time the engine still reads from the Sun, and holds back everything that depends on the clock instead of guessing. A rule that needs a chart nobody supplied answers "unknown", never "no", so "you didn't ask" is never told as "this isn't in your chart".</p>
+      </div>''')}
+{block("Weighing, not shrugging", '''<div class="prose">
+        <p>On almost every chart one verse promises wealth and another warns of loss. A reading that says both has said nothing, so the engine weighs them. A cancelling rule removes a result, an exception weakens it, and opposite results subtract. Each finding carries a weight from how specific its conditions are, the planet's strength and how large a claim the verse makes, and each part of life ends up with a direction and a measure of how much the text says.</p>
+        <p>Houses split a topic further. The 2nd house is what is saved and the 11th is income as it arrives, so "strong savings, squeezed income" comes out as two answers, not as a contradiction. Where both sides really are equal, the reading says the text is divided.</p>
+      </div>''')}
+{block("The text over the popular version", '''<div class="prose">
+        <p>Reading every verse turned up places where common practice differs from the book. The text teaches seven chara karakas, not the popular eight. It accepts an Arudha landing on its own house, which the modern convention "corrects". It names the Moon and Mercury as yogakarakas for Libra, where the usual formula would give Saturn. The engine follows the text, and where the tradition is genuinely split it makes the choice a setting.</p>
+        <p>158 rules were once blocked on something the language couldn't express. Most turned out to be misread compounds or broken type in the scan, settled by reading the verse again against a second edition. The list of blocked rules ran to zero.</p>
+      </div>''')}
+{block("Accuracy underneath", '''<ul class="cs-services">
+        <li><strong>Planet positions</strong><span>Swiss Ephemeris, with our Lahiri frame agreeing with its own to a thousandth of an arcsecond.</span></li>
+        <li><strong>Charts beyond the birth chart</strong><span>The divisional charts, the yearly chart, the sky today, sign-based dasha systems and ashtakavarga, all from the text's own methods.</span></li>
+        <li><strong>Tests</strong><span>More than 900 automated tests, many checked directly against a verse.</span></li>
+      </ul>''')}
 {block("What a visitor gets", '''<ul class="cs-services">
         <li><strong>A free reading in a minute or two</strong><span>Written from their own chart, with no account, in English or 19 other languages.</span></li>
         <li><strong>Birth places down to villages</strong><span>Typed the way people say them, with coordinates as a fallback.</span></li>
@@ -868,7 +896,7 @@ def build():
       <p class="modules-note">Sidereal zodiac, Lahiri ayanamsa, whole-sign houses, and two texts: the Brihat Parashara Hora Shastra for the chart, the Muhurta Chintamani for matching and timing.</p>''')}
 {closer_look("astroengine", "astroengine.ai", ["The home page: the sky over Kathmandu, live, beside the free reading form", "Kundali milan from the Muhurta Chintamani: both births in, the eight checks out", "The muhurat calendar: every day judged by the book, with its verse", "Every line has a verse behind it, from two classical texts"], "astroengine.ai on a phone: the live sky, turned back to any year")}
 {block("Ask AstroEngine, open to testers", '<div class="prose"><p>A chat that already knows the visitor\'s chart. Sign in with Google, and the chart sits beside the conversation; add up to 10 people, keep notes, or remove everything. Answers cite their verse, and the page says plainly that it is an AI, not a human. It is open to testers only for now.</p></div>' + shot("astroengine-ask", "Ask AstroEngine: a greeting cited to the Muhurta Chintamani, suggested questions, and the visitor\'s own chart beside the chat", "astroengine.ai/ask", 1440, 719), "cs-block--full")}
-{block("Stack", '<ul class="stack-list"><li>TypeScript rule engine</li><li>Next.js</li><li>Payload CMS</li><li>PostgreSQL</li><li>Payments</li></ul>')}
+{block("Stack", '<ul class="stack-list"><li>TypeScript rule engine and its own rule language</li><li>JSON Schema</li><li>Swiss Ephemeris</li><li>OpenAI models for writing, translation and chat</li><li>Next.js</li><li>Payload CMS</li><li>PostgreSQL on Supabase</li><li>Payments</li></ul>')}
 {block("What it shows about us", '<p class="prose">Turning a 62-chapter text into rules that hold up is careful, slow work, and it is the same work as turning a business\'s rules into software that behaves correctly. We do both the same way: read everything, write it down, and make every rule checkable.</p>')}
 {next_link("Seal Social", "/products/seal-social/")}
   </div>''', ld=[crumbs_ld([("Home", "/"), ("Products", "/products/"), ("AstroEngine", "/products/astroengine/")]),
