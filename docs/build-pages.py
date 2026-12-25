@@ -476,10 +476,10 @@ def cs_hero(c):
 PRODUCTS_BLOCK = f'''<a class="case-media ae-tile" href="/products/astroengine/" aria-label="AstroEngine">
   <figure class="shot ae-desktop">
     <div class="shot-bar"><i></i><i></i><i></i>astroengine.ai</div>
-    <img src="/assets/shots/astroengine-desktop.webp" alt="AstroEngine home page with the free reading form" width="1600" height="1000" loading="lazy">
+    <img src="/assets/shots/astroengine-desktop.webp" alt="AstroEngine home page: the live sky over Kathmandu beside the free reading form" width="1600" height="1000" loading="lazy">
   </figure>
   <figure class="shot ae-verse">
-    <img src="/assets/shots/astroengine-verse.webp" alt="A line from a sample reading with the verse it comes from, BPHS 17.28" width="1240" height="1080" loading="lazy">
+    <img src="/assets/shots/astroengine-verse.webp" alt="The opening verse, BPHS 3.1, and the rule that every line has a verse behind it" width="1240" height="870" loading="lazy">
   </figure>
 </a>
 <div class="products-row">
@@ -866,7 +866,7 @@ def build():
         <li><strong>Says what it doesn't know</strong><span>"Not in the text" is an answer it gives.</span></li>
       </ul>
       <p class="modules-note">Sidereal zodiac, Lahiri ayanamsa, whole-sign houses, and two texts: the Brihat Parashara Hora Shastra for the chart, the Muhurta Chintamani for matching and timing.</p>''')}
-{closer_look("astroengine", "astroengine.ai", ["The home page: the free personal reading form, in any of 20 languages", "A timeline of the planets' years, from the founder's sample chart", "Start free, go deeper: the free reading and the $9.99 full reading", "A start-here library for newcomers, and common questions"], "astroengine.ai on a phone: the free reading form")}
+{closer_look("astroengine", "astroengine.ai", ["The home page: the sky over Kathmandu, live, beside the free reading form", "Kundali milan from the Muhurta Chintamani: both births in, the eight checks out", "The muhurat calendar: every day judged by the book, with its verse", "Every line has a verse behind it, from two classical texts"], "astroengine.ai on a phone: the live sky, turned back to any year")}
 {block("Stack", '<ul class="stack-list"><li>TypeScript rule engine</li><li>Next.js</li><li>Payload CMS</li><li>PostgreSQL</li><li>Payments</li></ul>')}
 {block("What it shows about us", '<p class="prose">Turning a 62-chapter text into rules that hold up is careful, slow work, and it is the same work as turning a business\'s rules into software that behaves correctly. We do both the same way: read everything, write it down, and make every rule checkable.</p>')}
 {next_link("Seal Social", "/products/seal-social/")}
