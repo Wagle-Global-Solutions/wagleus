@@ -357,7 +357,7 @@ SERVICES = [
    "title": "Software product development · Wagle Universal Solutions, Nepal",
    "desc": "From the first idea to software people use and pay for. Wagle Universal Solutions builds and runs its own products, AstroEngine and Seal Social.",
    "lede": "We build products of our own and run them for real users, so we know what it takes to get from an idea to software people pay for.",
-   "what": ["AstroEngine (live): we read all 62 chapters and 4,197 verses of the Brihat Parashara Hora Shastra and turned them into 2,089 rules a computer can check, so every line of a reading points back to its verse.",
+   "what": ["AstroEngine (live): we read all 62 chapters and 4,197 verses of the Brihat Parashara Hora Shastra and turned them into 2,089 rules a computer can check, so every line of a reading points back to its verse. A second text, the Muhurta Chintamani, now runs a free kundali milan and a muhurat calendar.",
             "Seal Social (in progress): a social network where every account is one ID-checked person, $12 a year with no ads, and your feed is your family and friends in the order they posted."],
    "draw": "astro", "examples": [("AstroEngine", "/products/astroengine/"), ("Seal Social", "/products/seal-social/")],
    "includes": [("The smallest version that proves it", "We write down the least the product must do to be worth paying for, and build that first."),
@@ -486,7 +486,7 @@ PRODUCTS_BLOCK = f'''<a class="case-media ae-tile" href="/products/astroengine/"
   <div class="ae-copy case-body">
     <h3>AstroEngine</h3>
     {status_html(("live", "Live"))}
-    <p>Vedic astrology readings that cite their sources. We turned every statement about a birth chart in the Brihat Parashara Hora Shastra into a rule a computer can check, so every line of a reading points back to its verse.</p>
+    <p>Vedic astrology that cites its sources. We turned every statement about a birth chart in the Brihat Parashara Hora Shastra into a rule a computer can check, so every line of a reading points back to its verse. A second text, the Muhurta Chintamani, runs the free kundali milan and a muhurat calendar.</p>
     <div class="figures"><div><strong>62</strong><span>chapters</span></div><div><strong>4,197</strong><span>verses</span></div><div><strong>2,089</strong><span>rules</span></div><div><strong>134</strong><span>remedies</span></div></div>
     <div class="case-more"><a class="link" href="/products/astroengine/">How we built it {ARROW}</a><a class="link" href="https://www.astroengine.ai" rel="noopener">astroengine.ai {OUT}</a></div>
   </div>
@@ -818,7 +818,7 @@ def build():
         <p>What we learn there goes into client work: passkeys for sign-in, payments, readings in 20 languages, admin panels staff can use, backups and monitoring.</p>
       </div>''')}
 {block("What each one involved", '''<ul class="cs-services">
-        <li><strong>AstroEngine</strong><span>A rule engine built from 4,197 verses, readings in 20 languages, birthplaces down to the village, payments for a $9.99 PDF reading, and a library of articles. <a class="link" href="/products/astroengine/">How we built it</a></span></li>
+        <li><strong>AstroEngine</strong><span>A rule engine built from two classical texts, readings in 20 languages, birthplaces down to the village, a free kundali milan, a muhurat calendar, payments for $9.99 PDF readings, and a library of articles. <a class="link" href="/products/astroengine/">How we built it</a></span></li>
         <li><strong>Seal Social</strong><span>Sign-in with passkeys instead of passwords, an ID check where we never receive the photos, and a $12 yearly membership that comes with five accounts to give. <a class="link" href="/products/seal-social/">How we're building it</a></span></li>
       </ul>''')}
 {block("Built in Prayogsala", f'''<div class="prose">
@@ -829,14 +829,14 @@ def build():
   </div>''', ld=[crumbs_ld([("Home", "/"), ("Products", "/products/")])])
 
     page("/products/astroengine/", "AstroEngine: Vedic astrology software that cites its sources",
-         "How we built AstroEngine: 4,197 verses of the Brihat Parashara Hora Shastra turned into 2,089 checkable rules, so every line of a reading cites its verse.",
+         "How we built AstroEngine: two classical texts turned into rules a computer can check, for birth chart readings, kundali milan and a muhurat calendar that cite their verses.",
          head_block([("Home", "/"), ("Products", "/products/"), ("AstroEngine", "")], "AstroEngine",
-                    "Vedic astrology readings that cite their sources, built from one classical text.") + f'''
+                    "Vedic astrology that cites its sources, built from two classical texts.") + f'''
   <div class="wrap">
     <dl class="cs-meta">
       <div><dt>Status</dt><dd>{status_html(("live", "Live"))}</dd></div>
       <div><dt>Built in</dt><dd>Prayogsala, our R&amp;D wing</dd></div>
-      <div><dt>Source text</dt><dd>Brihat Parashara Hora Shastra</dd></div>
+      <div><dt>Source texts</dt><dd>Brihat Parashara Hora Shastra, Muhurta Chintamani</dd></div>
       <div><dt>Languages</dt><dd>20</dd></div>
       <div><dt>Live site</dt><dd><a class="link" href="https://www.astroengine.ai" rel="noopener">astroengine.ai {OUT}</a></dd></div>
     </dl>
@@ -847,6 +847,7 @@ def build():
       </div>''')}
 {block("What we built", '''<div class="prose">
         <p>We read every chapter of the Brihat Parashara Hora Shastra and turned each statement about a birth chart into a rule a computer can check. The engine applies those rules to a birth chart, and every line of the reading cites its verse.</p>
+        <p>Later we added a second text, the Muhurta Chintamani, written around 1600 and still the classic on choosing a good time and on matching a couple. Its chapter on marriage runs the kundali milan, and its rules for each rite run the muhurat calendar. The same rule holds: every verdict shows its verse, and if the text doesn't say it, neither do we.</p>
         <div class="figures"><div><strong>62</strong><span>chapters</span></div><div><strong>4,197</strong><span>verses</span></div><div><strong>2,089</strong><span>rules</span></div><div><strong>134</strong><span>remedies</span></div></div>
       </div>''')}
 {block("What a visitor gets", '''<ul class="cs-services">
@@ -854,6 +855,9 @@ def build():
         <li><strong>Birth places down to villages</strong><span>Typed the way people say them, with coordinates as a fallback.</span></li>
         <li><strong>Their planets' years</strong><span>A timeline of which period they're in and when the next one opens.</span></li>
         <li><strong>A full reading, if it rings true</strong><span>Every part of life, year by year, sent as a PDF for $9.99, every line traced to its verse.</span></li>
+        <li><strong>A free kundali milan</strong><span>Both births in; out come the eight checks out of 36 points, the faults, and which faults the Muhurta Chintamani itself lifts, each with its Sanskrit verse.</span></li>
+        <li><strong>A muhurat calendar</strong><span>A month at a time for eight rites, in the chosen place's own time, with the verse behind every day's verdict.</span></li>
+        <li><strong>A marriage reading</strong><span>Both charts read together, with the book's best days for the wedding and their times, as a PDF for $9.99.</span></li>
         <li><strong>A library to learn from</strong><span>Articles on the planets, the signs, dashas and the partner chart.</span></li>
       </ul>''')}
 {block("Rules it keeps", '''<ul class="cs-services">
@@ -861,7 +865,7 @@ def build():
         <li><strong>Nothing to buy after</strong><span>It never sells gemstones or paid rituals.</span></li>
         <li><strong>Says what it doesn't know</strong><span>"Not in the text" is an answer it gives.</span></li>
       </ul>
-      <p class="modules-note">Sidereal zodiac, Lahiri ayanamsa, whole-sign houses, and one text: the Brihat Parashara Hora Shastra.</p>''')}
+      <p class="modules-note">Sidereal zodiac, Lahiri ayanamsa, whole-sign houses, and two texts: the Brihat Parashara Hora Shastra for the chart, the Muhurta Chintamani for matching and timing.</p>''')}
 {closer_look("astroengine", "astroengine.ai", ["The home page: the free personal reading form, in any of 20 languages", "A timeline of the planets' years, from the founder's sample chart", "Start free, go deeper: the free reading and the $9.99 full reading", "A start-here library for newcomers, and common questions"], "astroengine.ai on a phone: the free reading form")}
 {block("Stack", '<ul class="stack-list"><li>TypeScript rule engine</li><li>Next.js</li><li>Payload CMS</li><li>PostgreSQL</li><li>Payments</li></ul>')}
 {block("What it shows about us", '<p class="prose">Turning a 62-chapter text into rules that hold up is careful, slow work, and it is the same work as turning a business\'s rules into software that behaves correctly. We do both the same way: read everything, write it down, and make every rule checkable.</p>')}
